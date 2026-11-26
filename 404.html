@@ -1,138 +1,328 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>404 — страница не найдена · Lumir Photo</title>
+<title>404: страница не найдена · Люмир</title>
 <meta name="robots" content="noindex" />
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Golos+Text:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet" />
 <style>
+/* Страница 404. Стиль «Чернила» (как мини-лендинг Люмир × Фабрика фотокниги), только тёмная тема.
+   Файл самодостаточный: CSS, JS и SVG внутри, картинок нет; снаружи только Google Fonts и фавикон. */
 :root{
-  --bg-cream:#F9F7F5;
-  --text-1:#2C2825;
-  --text-2:#504A44;
-  --text-3:#857E76;
-  --accent:#7B72C8;
-  --accent-hover:#6C63B5;
-  --border:rgba(44,40,37,0.08);
-  --headline-grad:linear-gradient(135deg, #652DEC 0%, #9B5ED0 35%, #C86898 65%, #D87891 100%);
-  --display:'Montserrat', system-ui, -apple-system, sans-serif;
-  --body:'Golos Text', system-ui, -apple-system, sans-serif;
-  --ease-fizz:cubic-bezier(0.37, 1, 0.74, 1);
+  --bg:#0F0E15;
+  --paper:#1C1927;
+  --paper-2:#24202F;
+  --ink:#F0ECF6;
+  --body:#C9C2DA;
+  --muted:#9990AE;
+  --brand:#3D66E8;
+  --brand-2:#7C6FE8;
+  --brand-ink:#A9C0FF;
+  --accent:#7FA2FF;
+  --line:#2A2840;
+  --tint:rgba(127,162,255,0.14);
+  --tint-2:rgba(127,162,255,0.22);
+  --glow:rgba(90,130,255,0.16);
+  --grad:linear-gradient(90deg, #7FA2FF, #9B8FE8 55%, #C86898);
+  --font:'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --display:'Montserrat', 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  --hand:'Caveat', cursive;
 }
-*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-html, body { min-height:100dvh; }
+*, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ overflow-x:clip; }
+html, body{ min-height:100dvh; }
 body{
-  font-family:var(--body);
-  background:var(--bg-cream);
-  color:var(--text-1);
-  font-size:17px;
-  line-height:1.55;
+  position:relative;
+  overflow-x:clip;
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.5;
+  color:var(--ink);
   -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse 1100px 520px at 50% -120px, var(--glow), transparent 70%);
+  background-size:100% 900px;
+  background-repeat:no-repeat;
   display:flex;
+  flex-direction:column;
   align-items:center;
-  justify-content:center;
-  padding:48px 24px;
+  padding:22px 24px 56px;
 }
-body::before{
-  content:'';
-  position:fixed;
-  inset:0;
-  opacity:.018;
-  pointer-events:none;
-  z-index:9999;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat:repeat;
-  background-size:256px;
-}
+.inkfield{ position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+
+.logo{ display:flex; align-items:center; gap:12px; font:800 17px/1 var(--display); letter-spacing:0.24em; color:var(--ink); text-decoration:none; height:52px; }
+.logo__mark{ width:34px; height:30px; flex:none; overflow:visible; filter:drop-shadow(0 0 10px var(--glow)); }
+.logo__mark path:nth-child(3){ animation:twinkle 4.8s ease-in-out infinite; transform-origin:27px 6px; }
+.logo__mark path:nth-child(4){ animation:twinkle 4.8s ease-in-out 1.6s infinite; transform-origin:26px 23px; }
+@keyframes twinkle{ 0%,100%{ opacity:.35; transform:scale(.8); } 50%{ opacity:1; transform:scale(1); } }
+
 .not-found{
+  flex:1;
   width:100%;
-  max-width:560px;
+  max-width:680px;
   text-align:center;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:24px;
+  justify-content:center;
+  padding-top:16px;
 }
-.not-found .logo{
-  display:inline-block;
-  margin-bottom:16px;
+.art{ position:relative; width:min(100%, 380px); margin-bottom:24px; }
+.art svg{ display:block; width:100%; height:auto; overflow:visible; }
+.hand{
+  position:absolute;
+  right:-8%;
+  top:-4%;
+  font:600 24px/1.1 var(--hand);
+  color:var(--accent);
+  transform:rotate(5deg);
+  white-space:nowrap;
 }
-.not-found .logo img{
-  height:32px;
-  width:auto;
-  display:block;
-}
-.not-found h1{
-  font-family:var(--display);
-  font-weight:800;
-  font-size:clamp(40px, 7vw, 64px);
-  line-height:1.05;
-  letter-spacing:-0.02em;
-  color:var(--text-1);
-}
-.not-found h1 .grad{
-  background:var(--headline-grad);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-.not-found p{
-  font-size:18px;
-  color:var(--text-2);
-  max-width:38ch;
-}
-.not-found .ctas{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:16px;
-  margin-top:8px;
-}
-.btn-primary{
-  display:inline-block;
-  background:var(--accent);
-  color:#fff;
+h1{
   font-family:var(--display);
   font-weight:700;
-  font-size:14px;
-  letter-spacing:0.025em;
-  text-transform:uppercase;
-  text-decoration:none;
-  padding:18px 44px;
-  border-radius:999px;
-  box-shadow:0 1px 0 rgba(44,40,37,0.04), 0 4px 12px rgba(123,114,200,0.32), 0 12px 24px rgba(123,114,200,0.18);
-  transition:background 0.15s, transform 0.125s var(--ease-fizz);
+  font-size:clamp(26px, 5vw, 40px);
+  line-height:1.08;
+  letter-spacing:-0.02em;
+  text-wrap:balance;
+  margin-bottom:16px;
 }
-.btn-primary:hover{background:var(--accent-hover);}
-.btn-primary:active{transform:scale(0.98);}
-.btn-ghost{
-  display:inline-block;
-  color:var(--text-2);
-  font-family:var(--body);
-  font-size:15px;
+.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lead{ font-size:17px; color:var(--body); max-width:40ch; text-wrap:pretty; margin-bottom:34px; }
+.ctas{ display:flex; flex-direction:column; align-items:center; gap:16px; }
+
+.cta{
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:52px;
+  padding:0 28px;
+  border-radius:9999px;
+  border:1px solid transparent;
+  font:600 16px/1 var(--font);
+  white-space:nowrap;
   text-decoration:none;
-  border-bottom:1px solid var(--border);
-  padding-bottom:2px;
-  transition:color 0.15s, border-color 0.15s;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, background .2s, border-color .2s;
 }
-.btn-ghost:hover{color:var(--accent); border-color:var(--accent);}
+.cta:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+.cta--hero{
+  height:50px;
+  padding:0 30px;
+  font-size:16px;
+  background:#fff;
+  color:#2448B8;
+  box-shadow:0 10px 34px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.6);
+  transform:translate(var(--tx, 0px), var(--ty, 0px));
+}
+.cta--hero::before{ content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), rgba(127,162,255,0.28), transparent 70%); opacity:0; transition:opacity .3s; }
+.cta--hero::after{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(110deg, transparent 30%, rgba(127,162,255,0.35) 46%, rgba(127,162,255,0.05) 54%, transparent 64%) no-repeat; background-size:250% 100%; background-position:160% 0; animation:shineIdle 5s ease-in-out 2s infinite; }
+.cta--hero:hover{ box-shadow:0 0 0 4px rgba(255,255,255,0.18), 0 14px 44px rgba(90,130,255,0.5); }
+.cta--hero:hover::before{ opacity:1; }
+.cta--hero:hover::after{ animation:shine .9s cubic-bezier(.4,0,.2,1); }
+.cta--hero:active{ transform:translate(var(--tx, 0px), var(--ty, 0px)) scale(.96); }
+.cta__spark{ position:absolute; pointer-events:none; font-size:13px; line-height:1; color:#fff; opacity:0; transform:scale(0); }
+.cta__spark:nth-of-type(1){ left:-6px; top:-8px; }
+.cta__spark:nth-of-type(2){ right:8px; top:-12px; font-size:16px; }
+.cta__spark:nth-of-type(3){ right:-10px; bottom:-4px; }
+.cta__spark:nth-of-type(4){ left:26%; bottom:-14px; font-size:11px; }
+.cta--hero:hover .cta__spark{ animation:spark 1.2s ease-out infinite; }
+.cta--hero:hover .cta__spark:nth-of-type(2){ animation-delay:.15s; }
+.cta--hero:hover .cta__spark:nth-of-type(3){ animation-delay:.35s; }
+.cta--hero:hover .cta__spark:nth-of-type(4){ animation-delay:.5s; }
+@keyframes spark{ 0%{ opacity:0; transform:translateY(4px) scale(0) rotate(0); } 30%{ opacity:1; transform:translateY(0) scale(1.1) rotate(45deg); } 100%{ opacity:0; transform:translateY(-10px) scale(.6) rotate(120deg); } }
+@keyframes shine{ from{ background-position:160% 0; } to{ background-position:-60% 0; } }
+@keyframes shineIdle{ 0%{ background-position:160% 0; } 22%,100%{ background-position:-60% 0; } }
+.cta--ghost{ height:auto; padding:6px 4px; color:var(--muted); font-weight:500; font-size:15px; border-radius:6px; }
+.cta--ghost:hover{ color:var(--brand-ink); }
+
+/* Иллюстрация */
+.i-glow{ filter:drop-shadow(0 0 18px rgba(90,130,255,.18)); }
+.i-star{ fill:#A9C0FF; animation:twinkle 3.6s ease-in-out infinite; }
+.i-star.d2{ animation-delay:-1.2s; }
+.i-star.d3{ animation-delay:-2.4s; }
+.i-in{ animation:rise .8s cubic-bezier(.2,.8,.2,1) both; }
+.i-in.in2{ animation-name:drop; animation-delay:.18s; }
+.i-in.in3{ animation-delay:.1s; }
+.i-card{ transform-box:fill-box; transform-origin:center; animation:drift 5s ease-in-out infinite; }
+.i-photo{ transform-box:fill-box; transform-origin:center; animation:slip 8s ease-in-out 1.4s infinite both; }
+@keyframes rise{ from{ opacity:0; transform:translateY(36px); } }
+@keyframes drop{ from{ opacity:0; transform:translateY(-60px); } }
+@keyframes drift{ 0%,100%{ transform:translateY(0) rotate(-7deg); } 50%{ transform:translateY(-14px) rotate(-4deg); } }
+@keyframes slip{
+  0%,6%{ opacity:0; transform:scale(.92); }
+  14%,50%{ opacity:1; transform:none; }
+  55%{ opacity:1; transform:rotate(-4deg); }
+  60%{ opacity:1; transform:rotate(3deg); }
+  78%{ opacity:1; transform:translateY(200px) rotate(16deg); }
+  86%,100%{ opacity:0; transform:translateY(270px) rotate(20deg); }
+}
+@media (prefers-reduced-motion: reduce){
+  .logo__mark path, .i-star, .i-in, .i-card, .i-photo, .cta--hero::after, .cta__spark{ animation:none !important; }
+  .i-photo{ opacity:0; }
+  .i-card{ transform:rotate(-7deg); }
+}
+@media (max-width:640px){
+  .hand{ right:0; top:-8%; font-size:22px; }
+  .lead{ font-size:17px; }
+  .ctas{ flex-direction:column; width:100%; max-width:320px; }
+  .cta--hero{ width:100%; }
+}
 </style>
 </head>
 <body>
+<a class="logo" href="/" aria-label="Люмир, на главную"><svg class="logo__mark" viewBox="0 0 34 30" aria-hidden="true"><defs><linearGradient id="lgTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C0FF"/><stop offset="1" stop-color="#3D66E8"/></linearGradient></defs><path fill="url(#lgTop)" d="M13 3l2.4 8.1 8.1 2.4-8.1 2.4L13 24l-2.4-8.1-8.1-2.4 8.1-2.4z"/><path fill="url(#lgTop)" opacity="0.85" d="M27 1.5l1.1 3.4 3.4 1.1-3.4 1.1L27 10.5l-1.1-3.4-3.4-1.1 3.4-1.1z"/><path fill="url(#lgTop)" opacity="0.6" d="M26 20l.8 2.2 2.2.8-2.2.8L26 26l-.8-2.2-2.2-.8 2.2-.8z"/></svg>ЛЮМИР</a>
+
 <main class="not-found">
-  <a href="/" class="logo"><img src="assets/logo-lumir-photo.png" alt="Lumir Photo" /></a>
-  <h1>Страница <span class="grad">не найдена</span></h1>
-  <p>Может, найдём то, что нужно?</p>
+  <div class="art">
+    <svg viewBox="0 0 1200 600" role="img" aria-label="404: вместо нуля пустая рамка для фотографии" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g-ink" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="1080" y2="0">
+          <stop offset="0" stop-color="#7FA2FF"/>
+          <stop offset=".55" stop-color="#9B8FE8"/>
+          <stop offset="1" stop-color="#C86898"/>
+        </linearGradient>
+        <radialGradient id="g-ground">
+          <stop offset="0" stop-color="#5A82FF" stop-opacity=".28"/>
+          <stop offset=".6" stop-color="#5A82FF" stop-opacity=".08"/>
+          <stop offset="1" stop-color="#5A82FF" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="f-sh" x="-30%" y="-20%" width="160%" height="170%">
+          <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#000" flood-opacity=".3"/>
+        </filter>
+      </defs>
+
+      <ellipse cx="600" cy="540" rx="420" ry="26" fill="url(#g-ground)"/>
+
+      <!-- четвёрки: градиентный контур «Чернил» -->
+      <g class="i-glow" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="i-in">
+          <path d="M320 120V460M320 120 150 345H400" stroke="url(#g-ink)" stroke-width="50"/>
+          <path d="M320 120V460M320 120 150 345H400" stroke="#0F0E15" stroke-width="43"/>
+        </g>
+        <g class="i-in in3">
+          <path d="M970 120V460M970 120 800 345H1050" stroke="url(#g-ink)" stroke-width="50"/>
+          <path d="M970 120V460M970 120 800 345H1050" stroke="#0F0E15" stroke-width="43"/>
+        </g>
+      </g>
+
+      <!-- ноль: пустая рамка для фото -->
+      <g class="i-in in2">
+        <g class="i-card">
+          <g filter="url(#f-sh)">
+            <rect x="482" y="112" width="236" height="356" rx="30" fill="#15131E" stroke="url(#g-ink)" stroke-width="4"/>
+          </g>
+          <rect x="510" y="140" width="180" height="262" rx="16" fill="rgba(127,162,255,.1)" stroke="#7FA2FF" stroke-opacity=".7" stroke-width="3" stroke-dasharray="12 12" stroke-linecap="round"/>
+          <g transform="translate(600 271) scale(26)"><path class="i-star d2" d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z"/></g>
+          <rect x="560" y="424" width="80" height="16" rx="8" fill="#3A3654"/>
+          <g class="i-photo">
+            <rect x="510" y="140" width="180" height="262" rx="16" fill="#1A1D36" stroke="#7FA2FF" stroke-width="3"/>
+            <circle cx="600" cy="246" r="30" fill="#7FA2FF" opacity=".75"/>
+            <path d="M542 400a58 58 0 0 1 116 0z" fill="#7FA2FF" opacity=".75"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- звёзды -->
+      <g transform="translate(90 110) scale(34)"><path class="i-star" d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z"/></g>
+      <g transform="translate(160 44) scale(14)"><path class="i-star d2" d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z"/></g>
+      <g transform="translate(1120 300) scale(20)"><path class="i-star d3" d="M0-1Q.16-.16 1 0Q.16.16 0 1Q-.16.16-1 0Q-.16-.16 0-1Z"/></g>
+    </svg>
+    <span class="hand" aria-hidden="true">кадр потерялся</span>
+  </div>
+
+  <h1>Эта страница <span class="grad">не попала в альбом</span></h1>
+  <p class="lead">Ссылка устарела или в адресе опечатка. Всё остальное на месте, возвращайтесь на главную</p>
   <div class="ctas">
-    <a href="/" class="btn-primary">На главную</a>
-    <a href="https://t.me/lumirphoto_bot" class="btn-ghost">Поддержка → Telegram-бот</a>
+    <a href="/" class="cta cta--hero">На главную</a>
+    <a href="https://t.me/lumirphoto_bot" class="cta cta--ghost">Написать в поддержку</a>
   </div>
 </main>
+
+<script>
+(function(){
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* главная кнопка: магнит, блик, искры */
+  var b = document.querySelector('.cta--hero');
+  for (var i = 0; i < 4; i++) { var sp = document.createElement('span'); sp.className = 'cta__spark'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = i % 2 ? '✦' : '✧'; b.appendChild(sp); }
+  if (!still) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      b.style.setProperty('--mx', x + 'px'); b.style.setProperty('--my', y + 'px');
+      b.style.setProperty('--tx', ((x - r.width / 2) * 0.12).toFixed(1) + 'px');
+      b.style.setProperty('--ty', ((y - r.height / 2) * 0.2).toFixed(1) + 'px');
+    });
+    b.addEventListener('pointerleave', function () { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
+  }
+
+  /* живое полотно чернильных точек: облака дышат и реагируют на курсор */
+  var cv = document.createElement('canvas'); cv.className = 'inkfield'; cv.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(cv, document.body.firstChild);
+  var cx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, GAP = 18, rgb = '127,162,255', alphaK = 0.75;
+  var mouse = { x: -9999, y: -9999, k: 0, idle: true }, clouds = [];
+  function size() {
+    dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    clouds = [
+      { x: W * 0.82, y: 140, r: Math.min(360, W * 0.5), ph: 0 },
+      { x: W * 0.14, y: H * 0.62, r: Math.min(320, W * 0.45), ph: 2.1 },
+      { x: W * 0.9, y: H * 0.9, r: 200, ph: 1.0, pat: 1 }
+    ];
+  }
+  function draw(t) {
+    cx.clearRect(0, 0, W, H);
+    var T = t / 1000, list = [];
+    clouds.forEach(function (c, i) {
+      var amp, x = c.x, y = c.y;
+      if (c.pat) { amp = Math.max(0, Math.sin(T * 0.21 + c.ph)); amp = amp * amp * 0.8; }
+      else { amp = 0.55 + 0.45 * Math.sin(T * 0.32 + c.ph); x += Math.sin(T * 0.11 + i) * 60; y += Math.cos(T * 0.09 + i * 1.7) * 40; }
+      if (amp > 0.01) list.push({ x: x, y: y, r2: c.r * c.r, a: amp, pat: c.pat });
+    });
+    var mk = mouse.k, mx = mouse.x, my = mouse.y, off = (T * 6) % GAP;
+    for (var y = -GAP + off * 0.5; y < H + GAP; y += GAP) {
+      for (var x = -GAP + off; x < W + GAP; x += GAP) {
+        var I = 0, P = 0;
+        for (var j = 0; j < list.length; j++) {
+          var dx = x - list[j].x, dy = y - list[j].y, d2 = dx * dx + dy * dy;
+          if (d2 < list[j].r2 * 2.2) { var g = list[j].a * Math.exp(-d2 / list[j].r2 * 1.6); if (list[j].pat) P += g; else I += g; }
+        }
+        if (I > 0) I *= 0.72 + 0.28 * Math.sin(x * 0.013 + T * 0.7) * Math.cos(y * 0.017 - T * 0.5);
+        I += P;
+        var px = x, py = y, m = 0;
+        if (mk > 0) {
+          var ex = x - mx, ey = y - my, e2 = ex * ex + ey * ey;
+          if (e2 < 40000) { m = mk * Math.exp(-e2 / 9000); var e = Math.sqrt(e2) || 1; px += ex / e * m * 7; py += ey / e * m * 7; }
+        }
+        var a = Math.min(1, I * 0.95 + m * 0.9) * alphaK;
+        if (a < 0.03) continue;
+        cx.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
+        cx.beginPath(); cx.arc(px, py, 0.5 + I * 0.7 + m * 0.9, 0, 6.2832); cx.fill();
+      }
+    }
+  }
+  var lastF = 0, raf = 0;
+  function loop(t) {
+    raf = requestAnimationFrame(loop);
+    if (t - lastF < 33) return; lastF = t;
+    if (mouse.k > 0 && mouse.idle) mouse.k = Math.max(0, mouse.k - 0.04);
+    draw(t);
+  }
+  size();
+  addEventListener('resize', function () { size(); if (still) draw(0); });
+  if (still) draw(0);
+  else {
+    addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.k = 1; mouse.idle = false; clearTimeout(mouse.t); mouse.t = setTimeout(function () { mouse.idle = true; }, 900); }, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) raf = requestAnimationFrame(loop); });
+    raf = requestAnimationFrame(loop);
+  }
+})();
+</script>
 </body>
 </html>
