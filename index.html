@@ -11,7 +11,7 @@
   Click-tracking handlers below already no-op when window.op is undefined.
 -->
 <script>window.ANALYTICS_ENABLED = false;</script>
-<!-- Cookie consent: 'all' | 'necessary'. Analytics (Metrika, OpenPanel, lumir_vid) starts only on 'all'. -->
+<!-- Cookie choice: 'all' | 'necessary'. Analytics (Metrika, OpenPanel, lumir_vid) runs unless the visitor chose 'necessary'. -->
 <script>
 (function(){
   var KEY='lumir_cookie_consent';
@@ -51,6 +51,7 @@ window.__lumirConsent.onStart(function(){
 ym(108151104, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 });
 </script>
+<noscript><div><img src="https://mc.yandex.ru/watch/108151104" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 
 <title>Lumir Photo — автовёрстка индивидуальных школьных альбомов и фотокниг</title>
@@ -412,7 +413,8 @@ window.__lumirConsent.onStart(function(){
     window.op('track', 'landing_engaged_10s', { path: location.pathname });
   }, 10000);
 });
-if (window.__lumirConsent.get() === 'all') window.__lumirConsent.start();
+// analytics runs from the first visit; «Только необходимые» switches it off
+if (window.__lumirConsent.get() !== 'necessary') window.__lumirConsent.start();
 </script>
 <style>
 /* ============================================
@@ -5814,7 +5816,6 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
         <a href="/privacy.html">Политика конфиденциальности</a>
         <a href="/terms.html">Пользовательское соглашение</a>
         <a href="/consent.html">Согласия на обработку данных</a>
-        <a href="#lumir-choice" data-cookie-settings>Настройки cookie</a>
       </div>
       <div class="footer-col">
         <h4>Связь</h4>
@@ -6061,7 +6062,7 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
 
 <!-- ============================================ COOKIE CARD (top of corner promo stack — must precede promo script so it can coordinate) ============================================ -->
 <div id="lumir-choice" class="lumir-choice" hidden>
-  <p>🍪&nbsp;Аналитику и&nbsp;Яндекс Метрику включаем только с&nbsp;вашего согласия. <a href="/privacy.html">Подробнее о&nbsp;cookie</a></p>
+  <p>🍪&nbsp;Используем cookie и&nbsp;Яндекс Метрику для аналитики. <a href="/privacy.html">Подробнее о&nbsp;cookie</a></p>
   <div class="lumir-choice-actions">
     <button class="lumir-choice-btn" type="button" data-consent="all">Принять все</button>
     <button class="lumir-choice-btn lumir-choice-btn--ghost" type="button" data-consent="necessary">Только необходимые</button>
