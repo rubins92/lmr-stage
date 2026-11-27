@@ -536,7 +536,7 @@ if (window.__lumirConsent.get() === 'all') window.__lumirConsent.start();
 [data-theme="dark"] .hero-video-meta {
   color: rgba(255,255,255,0.5);
 }
-[data-theme="dark"] .cookie-banner {
+[data-theme="dark"] .lumir-choice {
   background: #221E30;
   box-shadow: 0 12px 40px rgba(0,0,0,0.3);
 }
@@ -720,7 +720,7 @@ body::before{
 }
 
 /* ── Cookie card (in the corner promo stack, top) ─── */
-.cookie-banner{
+.lumir-choice{
   position:fixed;
   bottom:20px;                  /* лежит внизу и перекрывает нижнюю плашку Premium */
   left:20px;                    /* слева — баннер скидки живёт справа, они не пересекаются */
@@ -738,21 +738,21 @@ body::before{
   gap:12px;
   font-family:var(--body);
 }
-.cookie-banner[hidden]{display:none;}
-.cookie-banner p{
+.lumir-choice[hidden]{display:none;}
+.lumir-choice p{
   font-size:13px;
   line-height:1.5;
   color:#e9e6f2;                /* high-contrast near-white — legible on dark */
   margin:0;
 }
-.cookie-banner a{
+.lumir-choice a{
   color:#b9a9ea;
   text-decoration:underline;
   text-underline-offset:2px;
   transition:color 0.15s;
 }
-.cookie-banner a:hover{color:var(--accent);}
-.cookie-banner-btn{
+.lumir-choice a:hover{color:var(--accent);}
+.lumir-choice-btn{
   flex-shrink:0;
   background:var(--accent);
   color:#fff;
@@ -766,13 +766,13 @@ body::before{
   cursor:pointer;
   transition:background 0.15s, transform 0.125s var(--ease-fizz);
 }
-.cookie-banner-btn:hover{background:var(--accent-hover);}
-.cookie-banner-actions{display:flex;flex-wrap:wrap;gap:8px;}
-.cookie-banner-btn--ghost{background:transparent;color:#e9e6f2;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28);}
-.cookie-banner-btn--ghost:hover{background:rgba(255,255,255,0.08);}
-.cookie-banner-btn:active{transform:scale(0.98);}
+.lumir-choice-btn:hover{background:var(--accent-hover);}
+.lumir-choice-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.lumir-choice-btn--ghost{background:transparent;color:#e9e6f2;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28);}
+.lumir-choice-btn--ghost:hover{background:rgba(255,255,255,0.08);}
+.lumir-choice-btn:active{transform:scale(0.98);}
 @media (max-width: 640px){
-  .cookie-banner{
+  .lumir-choice{
     left:10px;
     right:10px;
     bottom:76px;                /* над мобильной кнопкой «Попробовать» и над полосой Premium */
@@ -784,8 +784,8 @@ body::before{
     padding:14px 16px;
     transition:bottom 0.25s var(--ease-fizz);
   }
-  .cookie-banner p{font-size:12.5px; line-height:1.45;}
-  .cookie-banner-btn{align-self:flex-start; font-size:11.5px; padding:7px 18px;}
+  .lumir-choice p{font-size:12.5px; line-height:1.45;}
+  .lumir-choice-btn{align-self:flex-start; font-size:11.5px; padding:7px 18px;}
 }
 
 /* ── Sticky CTA (mobile) ──────────────────────── */
@@ -4502,7 +4502,7 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
   }
   /* На узком экране баннер куки и баннер скидки оба во всю ширину.
      Пока куки видны, скидка поднимается над ними, а не ложится сверху. */
-  body:has(#cookie-banner:not([hidden])) :is(.promo-popup, .promo-mini) { bottom: 208px; }
+  body:has(#lumir-choice:not([hidden])) :is(.promo-popup, .promo-mini) { bottom: 208px; }
 }
 
 /* ============================================
@@ -5814,7 +5814,7 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
         <a href="/privacy.html">Политика конфиденциальности</a>
         <a href="/terms.html">Пользовательское соглашение</a>
         <a href="/consent.html">Согласия на обработку данных</a>
-        <a href="#cookie-banner" data-cookie-settings>Настройки cookie</a>
+        <a href="#lumir-choice" data-cookie-settings>Настройки cookie</a>
       </div>
       <div class="footer-col">
         <h4>Связь</h4>
@@ -6060,11 +6060,11 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
 </script>
 
 <!-- ============================================ COOKIE CARD (top of corner promo stack — must precede promo script so it can coordinate) ============================================ -->
-<div id="cookie-banner" class="cookie-banner" hidden>
+<div id="lumir-choice" class="lumir-choice" hidden>
   <p>🍪&nbsp;Аналитику и&nbsp;Яндекс Метрику включаем только с&nbsp;вашего согласия. <a href="/privacy.html">Подробнее о&nbsp;cookie</a></p>
-  <div class="cookie-banner-actions">
-    <button class="cookie-banner-btn" type="button" data-consent="all">Принять все</button>
-    <button class="cookie-banner-btn cookie-banner-btn--ghost" type="button" data-consent="necessary">Только необходимые</button>
+  <div class="lumir-choice-actions">
+    <button class="lumir-choice-btn" type="button" data-consent="all">Принять все</button>
+    <button class="lumir-choice-btn lumir-choice-btn--ghost" type="button" data-consent="necessary">Только необходимые</button>
   </div>
 </div>
 
@@ -6202,7 +6202,7 @@ document.addEventListener('click', function(e) {
 <!-- ============================================ COOKIE CONSENT JS ============================================ -->
 <script>
 (function(){
-  var c=window.__lumirConsent, banner=document.getElementById('cookie-banner');
+  var c=window.__lumirConsent, banner=document.getElementById('lumir-choice');
   if(!banner||!c)return;
   function show(){banner.removeAttribute('hidden')}
   function hide(){banner.setAttribute('hidden','')}
@@ -6212,7 +6212,7 @@ document.addEventListener('click', function(e) {
   document.querySelectorAll('[data-cookie-settings]').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();show()});
   });
-  if(!c.get()||location.hash==='#cookie-banner')show();
+  if(!c.get()||location.hash==='#lumir-choice')show();
 })();
 </script>
 
