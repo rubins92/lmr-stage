@@ -11,7 +11,7 @@
   Click-tracking handlers below already no-op when window.op is undefined.
 -->
 <script>window.ANALYTICS_ENABLED = false;</script>
-<!-- Cookie choice: 'all' | 'necessary'. Analytics (Metrika, OpenPanel, lumir_vid) runs unless the visitor chose 'necessary'. -->
+<!-- Cookie notice. Analytics (Metrika, OpenPanel, lumir_vid) runs for every visitor; the stored value only hides the banner. -->
 <script>
 (function(){
   var KEY='lumir_cookie_consent';
@@ -222,7 +222,7 @@ ym(108151104, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
       "name": "Где и как хранятся данные?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "В дата-центре в Москве. Резервное питание, запасные каналы, репликация данных. Требования закона о персональных данных соблюдены: мы зарегистрированы в Роскомнадзоре как оператор персональных данных."
+        "text": "В дата-центре в Москве. Резервное питание, запасные каналы, репликация данных."
       }
     },
     {
@@ -286,7 +286,7 @@ ym(108151104, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
       "name": "Распознавание лиц — это биометрия? Безопасно для родителей?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Распознавание работает только внутри вашего проекта, чтобы сгруппировать фото по ученикам и собрать индивидуальный альбом каждому. Третьим лицам биометрию не передаём, во внешние сервисы не отправляем, за пределами вашей съёмки не используем. Серверы находятся в Москве, мы зарегистрированы в Роскомнадзоре как оператор ПДн."
+        "text": "Сервис группирует фото одного ученика по сходству лиц только внутри вашего проекта и личность не устанавливает. Во внешние сервисы фото не отправляем, за пределами вашей съёмки не используем. Серверы находятся в Москве."
       }
     },
     {
@@ -411,8 +411,8 @@ window.__lumirConsent.onStart(function(){
     window.op('track', 'landing_engaged_10s', { path: location.pathname });
   }, 10000);
 });
-// analytics runs from the first visit; «Только необходимые» switches it off
-if (window.__lumirConsent.get() !== 'necessary') window.__lumirConsent.start();
+// analytics runs for every visitor from the first page view (owner's decision 27.11); the banner only informs
+window.__lumirConsent.start();
 </script>
 <style>
 /* ============================================
@@ -5617,7 +5617,7 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
         <div class="faq-a">
           <div>
             <div class="faq-a-content">
-              В дата-центре в Москве. Резервное питание, запасные каналы, репликация данных. Требования закона о персональных данных соблюдены: мы зарегистрированы в Роскомнадзоре как оператор персональных данных.
+              В дата-центре в Москве. Резервное питание, запасные каналы, репликация данных.
             </div>
           </div>
         </div>
@@ -5729,7 +5729,7 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
         <div class="faq-a">
           <div>
             <div class="faq-a-content">
-              Распознавание работает только внутри вашего проекта, чтобы сгруппировать фото по ученикам и собрать индивидуальный альбом каждому. Третьим лицам биометрию не передаём, во внешние сервисы не отправляем, за пределами вашей съёмки не используем. Серверы находятся в Москве, мы зарегистрированы в Роскомнадзоре как оператор ПДн.
+              Сервис группирует фото одного ученика по сходству лиц только внутри вашего проекта и личность не устанавливает. Во внешние сервисы фото не отправляем, за пределами вашей съёмки не используем. Серверы находятся в Москве.
             </div>
           </div>
         </div>
@@ -6060,11 +6060,8 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
 
 <!-- ============================================ COOKIE CARD (top of corner promo stack — must precede promo script so it can coordinate) ============================================ -->
 <div id="lumir-choice" class="lumir-choice" hidden>
-  <p>🍪&nbsp;Используем cookie и&nbsp;Яндекс Метрику для аналитики. <a href="/privacy.html">Подробнее о&nbsp;cookie</a></p>
-  <div class="lumir-choice-actions">
-    <button class="lumir-choice-btn" type="button" data-consent="all">Принять все</button>
-    <button class="lumir-choice-btn lumir-choice-btn--ghost" type="button" data-consent="necessary">Только необходимые</button>
-  </div>
+  <p>🍪&nbsp;Пользуясь сайтом, вы соглашаетесь с&nbsp;использованием cookies</p>
+  <button class="lumir-choice-btn" type="button" data-consent="all">Хорошо</button>
 </div>
 
 <!-- ============================================ PROMO POPUP — -50% НА ПЕЧАТЬ ============================================ -->
