@@ -11,10 +11,37 @@
   Click-tracking handlers below already no-op when window.op is undefined.
 -->
 <script>window.ANALYTICS_ENABLED = false;</script>
+<!-- Cookie consent: 'all' | 'necessary'. Analytics (Metrika, OpenPanel, lumir_vid) starts only on 'all'. -->
+<script>
+(function(){
+  var KEY='lumir_cookie_consent';
+  window.__lumirConsent={
+    jobs:[], started:false,
+    get:function(){
+      var m=document.cookie.match(/(?:^|; )lumir_cookie_consent=([^;]*)/);
+      if(m)return m[1];
+      try{return localStorage.getItem(KEY)}catch(e){return null}
+    },
+    set:function(v){
+      var dom=/(^|\.)lumir\.photo$/.test(location.hostname)?'; Domain=.lumir.photo':'';
+      document.cookie=KEY+'='+v+dom+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+      try{localStorage.setItem(KEY,v)}catch(e){}
+      // shortcut: switching 'all' -> 'necessary' stops analytics from the next page load, not mid-page
+      if(v==='all')this.start();
+    },
+    onStart:function(fn){ if(this.started)fn(); else this.jobs.push(fn); },
+    start:function(){
+      if(this.started||!window.ANALYTICS_ENABLED)return;
+      this.started=true;
+      this.jobs.forEach(function(f){f()});
+    }
+  };
+})();
+</script>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
-if (window.ANALYTICS_ENABLED) {
+window.__lumirConsent.onStart(function(){
 (function(m,e,t,r,i,k,a){
     m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
@@ -22,9 +49,8 @@ if (window.ANALYTICS_ENABLED) {
     k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
 })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108151104', 'ym');
 ym(108151104, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-}
+});
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/108151104" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 
 <title>Lumir Photo — автовёрстка индивидуальных школьных альбомов и фотокниг</title>
@@ -310,11 +336,11 @@ ym(108151104, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 
 <!-- lumir_vid cookie -->
 <script>
-(function(){
+window.__lumirConsent.onStart(function(){
   var COOKIE='lumir_vid';
   var STORAGE='lumir_vid';
   var DOMAIN='.lumir.photo';
-  var MAX_AGE=63072000;
+  var MAX_AGE=31536000;
   function readCookie(name){
     var m=document.cookie.match(new RegExp('(?:^|; )'+name.replace(/[.$?*|{}()[\]\\\/+^]/g,'\\$&')+'=([^;]*)'));
     return m?decodeURIComponent(m[1]):null;
@@ -338,12 +364,12 @@ ym(108151104, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   if(vid!==cookie)writeCookie(COOKIE,vid);
   if(vid!==storage)writeStorage(vid);
   window.__lumir_vid=vid;
-})();
+});
 </script>
 
 <!-- OpenPanel analytics -->
 <script>
-if (window.ANALYTICS_ENABLED) {
+window.__lumirConsent.onStart(function(){
   var s = document.createElement('script');
   s.src = 'https://analytics.lumir.photo/op1.js';
   s.defer = true; s.async = true;
@@ -375,7 +401,7 @@ if (window.ANALYTICS_ENABLED) {
       enabled: true,
       maskAllInputs: false,
       maskAllText: false,
-      scriptUrl: 'https://openpanel.dev/op1-replay.js'
+      scriptUrl: 'https://lumir.photo/op1-replay.js'
     }
   });
   if(window.__lumir_vid){
@@ -385,7 +411,8 @@ if (window.ANALYTICS_ENABLED) {
   setTimeout(function(){
     window.op('track', 'landing_engaged_10s', { path: location.pathname });
   }, 10000);
-}
+});
+if (window.__lumirConsent.get() === 'all') window.__lumirConsent.start();
 </script>
 <style>
 /* ============================================
@@ -740,6 +767,9 @@ body::before{
   transition:background 0.15s, transform 0.125s var(--ease-fizz);
 }
 .cookie-banner-btn:hover{background:var(--accent-hover);}
+.cookie-banner-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.cookie-banner-btn--ghost{background:transparent;color:#e9e6f2;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28);}
+.cookie-banner-btn--ghost:hover{background:rgba(255,255,255,0.08);}
 .cookie-banner-btn:active{transform:scale(0.98);}
 @media (max-width: 640px){
   .cookie-banner{
@@ -5771,6 +5801,7 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
         <p>Lumir Photo · Люмир Фотокласс<br>Автовёрстка индивидуальных школьных альбомов<br>Больше съёмок, меньше рутины ✨</p>
         <a href="https://lumir.photo" class="domain-chip">lumir.photo</a>
         <p class="footer-copy">© 2026 Lumir Photo</p>
+        <p class="footer-copy" style="margin-top:6px">ООО «ЛЮМИР ФОТО» · ИНН 5257220960 · ОГРН 1255200011516</p>
       </div>
       <div class="footer-col">
         <h4>Продукт</h4>
@@ -5782,6 +5813,8 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
         <h4>Документы</h4>
         <a href="/privacy.html">Политика конфиденциальности</a>
         <a href="/terms.html">Пользовательское соглашение</a>
+        <a href="/consent.html">Согласия на обработку данных</a>
+        <a href="#cookie-banner" data-cookie-settings>Настройки cookie</a>
       </div>
       <div class="footer-col">
         <h4>Связь</h4>
@@ -6028,8 +6061,11 @@ body:has(.sticky-premium-mini.visible) :is(.promo-popup, .promo-mini) { bottom: 
 
 <!-- ============================================ COOKIE CARD (top of corner promo stack — must precede promo script so it can coordinate) ============================================ -->
 <div id="cookie-banner" class="cookie-banner" hidden>
-  <p>🍪&nbsp;Пользуясь сайтом, вы соглашаетесь с&nbsp;использованием cookies</p>
-  <button class="cookie-banner-btn" type="button">Хорошо</button>
+  <p>🍪&nbsp;Аналитику и&nbsp;Яндекс Метрику включаем только с&nbsp;вашего согласия. <a href="/privacy.html">Подробнее о&nbsp;cookie</a></p>
+  <div class="cookie-banner-actions">
+    <button class="cookie-banner-btn" type="button" data-consent="all">Принять все</button>
+    <button class="cookie-banner-btn cookie-banner-btn--ghost" type="button" data-consent="necessary">Только необходимые</button>
+  </div>
 </div>
 
 <!-- ============================================ PROMO POPUP — -50% НА ПЕЧАТЬ ============================================ -->
@@ -6166,30 +6202,17 @@ document.addEventListener('click', function(e) {
 <!-- ============================================ COOKIE CONSENT JS ============================================ -->
 <script>
 (function(){
-  var KEY='lumir_consent_acknowledged';
-  function get(){
-    try{
-      var ls=localStorage.getItem(KEY);
-      if(ls)return ls;
-    }catch(e){}
-    var m=document.cookie.match(new RegExp('(?:^|; )'+KEY+'=([^;]*)'));
-    return m?m[1]:null;
-  }
-  function set(){
-    try{localStorage.setItem(KEY,'1')}catch(e){}
-    document.cookie=KEY+'=1; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
-  }
-  if(get())return;
-  var banner=document.getElementById('cookie-banner');
-  if(!banner)return;
-  banner.removeAttribute('hidden');
-  var btn=banner.querySelector('.cookie-banner-btn');
-  if(btn){
-    btn.addEventListener('click',function(){
-      set();
-      banner.setAttribute('hidden','');
-    });
-  }
+  var c=window.__lumirConsent, banner=document.getElementById('cookie-banner');
+  if(!banner||!c)return;
+  function show(){banner.removeAttribute('hidden')}
+  function hide(){banner.setAttribute('hidden','')}
+  banner.querySelectorAll('[data-consent]').forEach(function(b){
+    b.addEventListener('click',function(){c.set(b.getAttribute('data-consent'));hide()});
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();show()});
+  });
+  if(!c.get()||location.hash==='#cookie-banner')show();
 })();
 </script>
 
