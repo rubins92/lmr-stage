@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-round="4">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+  ANALYTICS KILL-SWITCH (staging)
+  Set to true ONLY before deploying to production (lumir.photo).
+  When false: Yandex Metrika + OpenPanel + session replay are all skipped.
+  Click-tracking handlers below already no-op when window.op is undefined.
+-->
+<script>window.ANALYTICS_ENABLED = false;</script>
+<!-- Cookie notice. Analytics (Metrika, OpenPanel, lumir_vid) runs for every visitor; the stored value only hides the banner. -->
+<script>
+(function(){
+  var KEY='lumir_cookie_consent';
+  window.__lumirConsent={
+    jobs:[], started:false,
+    get:function(){
+      var m=document.cookie.match(/(?:^|; )lumir_cookie_consent=([^;]*)/);
+      if(m)return m[1];
+      try{return localStorage.getItem(KEY)}catch(e){return null}
+    },
+    set:function(v){
+      var dom=/(^|\.)lumir\.photo$/.test(location.hostname)?'; Domain=.lumir.photo':'';
+      document.cookie=KEY+'='+v+dom+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+      try{localStorage.setItem(KEY,v)}catch(e){}
+      // shortcut: switching 'all' -> 'necessary' stops analytics from the next page load, not mid-page
+      if(v==='all')this.start();
+    },
+    onStart:function(fn){ if(this.started)fn(); else this.jobs.push(fn); },
+    start:function(){
+      if(this.started||!window.ANALYTICS_ENABLED)return;
+      this.started=true;
+      this.jobs.forEach(function(f){f()});
+    }
+  };
+})();
+</script>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+window.__lumirConsent.onStart(function(){
+(function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108151104', 'ym');
+ym(108151104, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/108151104" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<!-- lumir_vid cookie -->
+<script>
+window.__lumirConsent.onStart(function(){
+  var COOKIE='lumir_vid';
+  var STORAGE='lumir_vid';
+  var DOMAIN='.lumir.photo';
+  var MAX_AGE=31536000;
+  function readCookie(name){
+    var m=document.cookie.match(new RegExp('(?:^|; )'+name.replace(/[.$?*|{}()[\]\\\/+^]/g,'\\$&')+'=([^;]*)'));
+    return m?decodeURIComponent(m[1]):null;
+  }
+  function writeCookie(name,value){
+    var secure=location.protocol==='https:'?'; Secure':'';
+    document.cookie=name+'='+encodeURIComponent(value)+'; Domain='+DOMAIN+'; Path=/; Max-Age='+MAX_AGE+'; SameSite=Lax'+secure;
+  }
+  function readStorage(){try{return localStorage.getItem(STORAGE)}catch(e){return null}}
+  function writeStorage(v){try{localStorage.setItem(STORAGE,v)}catch(e){}}
+  function uuid(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+      var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);
+    });
+  }
+  var url=new URLSearchParams(location.search).get('lvid');
+  var cookie=readCookie(COOKIE);
+  var storage=readStorage();
+  var vid=url||cookie||storage||uuid();
+  if(vid!==cookie)writeCookie(COOKIE,vid);
+  if(vid!==storage)writeStorage(vid);
+  window.__lumir_vid=vid;
+});
+</script>
+
+<!-- OpenPanel analytics -->
+<script>
+window.__lumirConsent.onStart(function(){
+  var s = document.createElement('script');
+  s.src = 'https://analytics.lumir.photo/op1.js';
+  s.defer = true; s.async = true;
+  document.head.appendChild(s);
+  window.op = window.op || function(...args){(window.op.q=window.op.q||[]).push(args)};
+  window.op('init', {
+    clientId: '130e4715-f1e8-4eb6-bbc4-d4d03e0646e4',
+    apiUrl: 'https://analytics.lumir.photo/api',
+    trackScreenViews: true,
+    trackOutgoingLinks: true,
+    trackAttributes: true,
+    filter: function(payload){
+      try{
+        var p=payload&&payload.properties?payload.properties:{};
+        var qs={};
+        var url=p.__path?String(p.__path):(location.pathname+location.search);
+        try{
+          var u=new URL(url, location.origin);
+          var allow=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','rb_clickid','gclid','yclid','lvid'];
+          u.searchParams.forEach(function(v,k){if(allow.indexOf(k)!==-1)qs[k]=v});
+          u.searchParams.forEach(function(_,k){u.searchParams.delete(k)});
+          Object.keys(qs).forEach(function(k){u.searchParams.set(k,qs[k])});
+          if(p.__path)p.__path=u.pathname+u.search;
+        }catch(e){}
+      }catch(e){}
+      return true;
+    },
+    sessionReplay: {
+      enabled: true,
+      maskAllInputs: false,
+      maskAllText: false,
+      scriptUrl: 'https://lumir.photo/op1-replay.js'
+    }
+  });
+  if(window.__lumir_vid){
+    window.op('setGlobalProperties', { lumir_vid: window.__lumir_vid });
+  }
+  window.op('track', 'landing_visit', { path: location.pathname, referrer: document.referrer || null });
+  setTimeout(function(){
+    window.op('track', 'landing_engaged_10s', { path: location.pathname });
+  }, 10000);
+});
+// analytics runs for every visitor from the first page view (owner's decision 27.11); the banner only informs
+window.__lumirConsent.start();
+</script>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <title>Галереи — Люмир Фото</title>
+  <meta name="description" content="Галереи Люмира: отдайте клиенту фото по ссылке, с избранным, подтверждением отбора и водяным знаком.">
+  <link rel="canonical" href="https://lumir.photo/galerei.html">
+  <meta name="theme-color" content="#0F0E15">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Люмир Фото">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://lumir.photo/galerei.html">
+  <meta property="og:title" content="Галереи — Люмир Фото">
+  <meta property="og:description" content="Галереи Люмира: отдайте клиенту фото по ссылке, с избранным, подтверждением отбора и водяным знаком.">
+  <meta property="og:image" content="https://lumir.photo/og-main.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Люмир Фото: коротко о сервисе для ИИ-ассистентов">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="assets/compact/site.css?v=1796038077">
+  <link rel="stylesheet" href="assets/compact/sections-b.css?v=1796038077">
+  <link rel="stylesheet" href="assets/compact/scenes.css?v=1796038077">
+  <link rel="stylesheet" href="assets/compact/compact.css?v=1796038077">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lumir.photo/#org","name":"Люмир Фото","alternateName":["Люмир","Lumir","Lumir Photo"],"url":"https://lumir.photo/","logo":"https://lumir.photo/favicon.png","email":"info@lumir.photo","legalName":"ООО «ЛЮМИР ФОТО»","taxID":"5257220960","address":{"@type":"PostalAddress","addressLocality":"Нижний Новгород","addressCountry":"RU"},"sameAs":["https://t.me/lumir_photo","https://vk.ru/lumir.photo"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Люмир Фото","item":"https://lumir.photo/"},{"@type":"ListItem","position":2,"name":"Галереи","item":"https://lumir.photo/galerei.html"}]},{"@type":"Service","name":"Галереи","provider":{"@id":"https://lumir.photo/#org"},"description":"Галереи Люмира: отдайте клиенту фото по ссылке, с избранным, подтверждением отбора и водяным знаком.","areaServed":"RU"}]}</script>
+</head>
+<body class="is-product">
+  <header class="top" id="top" data-name="Шапка и первый экран">
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="top__row"><div class="top__brand"><a class="logo" href="index.html"><svg class="logo__mark" viewBox="0 0 34 30" aria-hidden="true"><defs><linearGradient id="lgTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C0FF"/><stop offset="1" stop-color="#3D66E8"/></linearGradient></defs><path fill="url(#lgTop)" d="M13 3l2.4 8.1 8.1 2.4-8.1 2.4L13 24l-2.4-8.1-8.1-2.4 8.1-2.4z"/><path fill="url(#lgTop)" opacity="0.85" d="M27 1.5l1.1 3.4 3.4 1.1-3.4 1.1L27 10.5l-1.1-3.4-3.4-1.1 3.4-1.1z"/><path fill="url(#lgTop)" opacity="0.6" d="M26 20l.8 2.2 2.2.8-2.2.8L26 26l-.8-2.2-2.2-.8 2.2-.8z"/></svg>ЛЮМИР ФОТО</a></div><nav class="mnav" id="mnav" aria-label="Меню"><div class="dd"><button class="mnav__a" type="button" aria-expanded="false">Продукты<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd__menu"><a class="dd__item" href="index.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="dd__t">Выпускные альбомы<small>Школа и&nbsp;сад: ученики отбирают фото, Люмир верстает</small></span></a><a class="dd__item" href="fotobuk.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M16 8.2C16 7 15 6 13.8 6c-.8 0-1.4.3-1.8.9-.4-.6-1-.9-1.8-.9C9 6 8 7 8 8.2c0 .6.3 1.2.7 1.6C10 11.1 12 13 12 13s2-1.9 3.3-3.1c.4-.4.7-1 .7-1.7z"/></svg></span><span class="dd__t">Фотокниги<small>Семья, путешествие, любая съёмка: книга собирается сама</small></span></a><a class="dd__item is-on" href="galerei.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg></span><span class="dd__t">Галереи<small>Готовая съёмка по&nbsp;ссылке для&nbsp;красивой передачи клиенту</small></span><span class="badge badge--beta">бета</span></a><a class="dd__item" href="marketing.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span class="dd__t">Презентация услуг<small>Ваши услуги, цены и&nbsp;портфолио по&nbsp;одной ссылке</small></span></a><a class="dd__item" href="crm.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="dd__t">Продажи и&nbsp;учёт оплат<small>Кто что&nbsp;заказал и&nbsp;сколько заплатил, сводка по&nbsp;всем классам сразу</small></span><span class="badge badge--soon">скоро</span></a></div></div><a class="mnav__a" href="shablony.html">Шаблоны</a><a class="mnav__a" href="index.html#price">Цена</a><a class="mnav__a" href="index.html#faq">Вопросы</a><a class="mnav__a mnav__login cta cta--hero" href="https://fotoklass.lumir.photo/" data-go="signup">Войти</a></nav><button class="burger" type="button" aria-label="Меню" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button></div>
+      <div class="p-hero">
+        <p class="crumbs"><a href="index.html">Люмир Фото</a> · Продукты · Галереи</p>
+        <div class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg>Галереи · бета</div>
+        <h1>Передавайте готовые съёмки клиентам красиво</h1>
+        <p class="sub">Клиент открывает ссылку, смотрит фото, скачивает и&nbsp;отмечает избранное</p>
+        <div class="card__btns"><a class="cta cta--hero" href="https://fotoklass.lumir.photo/" data-go="signup">Создать галерею</a><a class="more" href="index.html#galleries">Как&nbsp;это&nbsp;связано с&nbsp;альбомом →</a></div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section class="card" id="gallery" data-name="Сцена галереи"><figure class="card__media ph-video scene sc-gallery" data-tick="700" role="img" aria-label="Клиент отмечает избранное в галерее и подтверждает отбор"><div class="ui win"><div class="ui__bar">Выпускной · 11&nbsp;«Б»<small>186&nbsp;фото</small><span class="sp"></span><span class="pill">🔒 Закрыто от&nbsp;поисковиков</span></div><div class="grid"><span class="ph" style="--img:url(ui/g1.jpg)"></span><span class="ph" style="--img:url(ui/p3.jpg)"><i class="heart" data-at="2">♥</i></span><span class="ph" style="--img:url(ui/p9.jpg)"></span><span class="ph" style="--img:url(ui/g2.jpg)"><i class="heart" data-at="3">♥</i></span><span class="ph" style="--img:url(ui/p5.jpg)"></span><span class="ph" style="--img:url(ui/p6.jpg)"></span><span class="ph" style="--img:url(ui/g3.jpg)"><i class="heart" data-at="4">♥</i></span><span class="ph" style="--img:url(ui/p4.jpg)"></span><span class="ph" style="--img:url(ui/p2.jpg)"><i class="heart" data-at="5">♥</i></span><span class="ph" style="--img:url(ui/g4.jpg)"></span></div><div class="gfoot"><span class="pill"><span class="num"><span data-off="2">♥ Избранное · 0</span><span class="swap" data-at="2" data-off="3">♥ Избранное · 1</span><span class="swap" data-at="3" data-off="4">♥ Избранное · 2</span><span class="swap" data-at="4" data-off="5">♥ Избранное · 3</span><span class="swap" data-at="5">♥ Избранное · 4</span></span></span><span class="btn" data-tap="6">Подтвердить отбор</span></div></div><div class="toast rise" data-at="7">✓ Отбор подтверждён</div></figure><div class="card__body"><div class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg>Как&nbsp;это&nbsp;выглядит</div><h2>Галерея по&nbsp;одной ссылке</h2><p class="sub">Выпускной, свадьба или&nbsp;семейная съёмка: клиент выбирает, вы печатаете и&nbsp;красиво передаёте</p><ul class="caps"><li>Сейчас галереи в&nbsp;бете и&nbsp;бесплатны</li></ul></div></section>
+      <section class="block" id="features" data-name="Что внутри">
+        <h2>Что&nbsp;внутри</h2>
+        <div class="p-feats"><div class="feat"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><h3>Избранное и&nbsp;отбор</h3><p>Клиент сам выбирает кадры и&nbsp;подтверждает отбор, а&nbsp;вы видите итог</p></div><div class="feat"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3>Водяной знак «ОБРАЗЕЦ»</h3><p>Включается одним переключателем. Пока он включён, фото без&nbsp;знака не&nbsp;скачать</p></div><div class="feat"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span><h3>Фото и&nbsp;видео</h3><p>Рядом с&nbsp;фото можно выложить вертикальное видео. Съёмка на&nbsp;сотни кадров открывается без&nbsp;задержек, а&nbsp;поисковики галерею не&nbsp;видят</p></div></div>
+      </section>
+      
+      
+      <section class="block" id="products" data-name="Другие продукты">
+        <h2>Всё для&nbsp;сезона в&nbsp;одном кабинете</h2>
+        <div class="prods"><a class="prod" href="index.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><h3>Выпускные альбомы</h3><p>Школа и&nbsp;сад: ученики отбирают фото, Люмир верстает</p><span class="prod__go">Подробнее →</span></a><a class="prod" href="fotobuk.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M16 8.2C16 7 15 6 13.8 6c-.8 0-1.4.3-1.8.9-.4-.6-1-.9-1.8-.9C9 6 8 7 8 8.2c0 .6.3 1.2.7 1.6C10 11.1 12 13 12 13s2-1.9 3.3-3.1c.4-.4.7-1 .7-1.7z"/></svg></span><h3>Фотокниги</h3><p>Семья, путешествие, любая съёмка: книга собирается сама</p><span class="prod__go">Подробнее →</span></a><a class="prod is-here" href="galerei.html"><span class="badge badge--beta">бета</span><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg></span><h3>Галереи</h3><p>Готовая съёмка по&nbsp;ссылке для&nbsp;красивой передачи клиенту</p><span class="prod__go">✓ Вы здесь</span></a><a class="prod" href="marketing.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><h3>Презентация услуг</h3><p>Ваши услуги, цены и&nbsp;портфолио по&nbsp;одной ссылке</p><span class="prod__go">Подробнее →</span></a><a class="prod" href="crm.html"><span class="badge badge--soon">скоро</span><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Продажи и&nbsp;учёт оплат</h3><p>Кто что&nbsp;заказал и&nbsp;сколько заплатил, сводка по&nbsp;всем классам сразу</p><span class="prod__go">Подробнее →</span></a><a class="prod prod--lib" href="shablony.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span><h3>Библиотека шаблонов</h3><p>Больше 35&nbsp;шаблонов бесплатно и&nbsp;авторские работы дизайн-студий</p><span class="prod__go">Смотреть шаблоны →</span></a></div>
+      </section>
+      <section class="support" id="support" data-name="Поддержка">
+        <h2>Спросите в&nbsp;чате 👋</h2>
+        <p class="sub">Ответим про&nbsp;цену, шаблоны и&nbsp;печать, поможем собрать первый класс</p>
+        <div class="chat">
+          <div class="chat__head"><svg class="chat__ava" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="catg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FAEFF"/><stop offset="0.55" stop-color="#7C6FE8"/><stop offset="1" stop-color="#C77BB0"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#catg)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24.5 16 18.5 20 24.5"/><path class="cat__wink" d="M28 24.5 32 18.5 36 24.5"/><path d="M19.5 31.5h9"/></g></svg>Люмир</div>
+          <div class="chat__chips">
+            <button class="chat__chip" type="button">Сколько это&nbsp;стоит?</button>
+            <button class="chat__chip" type="button">Как&nbsp;ученики докупают?</button>
+            <button class="chat__chip" type="button">Мои PSD подойдут?</button>
+          </div>
+          <label class="chat__input"><input type="text" placeholder="Ваш вопрос…" aria-label="Ваш вопрос"><button class="chat__send" type="button" aria-label="Отправить"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></svg></button></label>
+          <div class="chat__channels"><span>Telegram</span><span>VK</span><span>Max</span><span>чат на&nbsp;сайте</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+<footer class="foot" id="foot"><div class="wrap"><div class="foot__grid"><div class="foot__col"><a class="logo" href="index.html"><svg class="logo__mark" viewBox="0 0 34 30" aria-hidden="true"><defs><linearGradient id="lgFoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C0FF"/><stop offset="1" stop-color="#3D66E8"/></linearGradient></defs><path fill="url(#lgFoot)" d="M13 3l2.4 8.1 8.1 2.4-8.1 2.4L13 24l-2.4-8.1-8.1-2.4 8.1-2.4z"/><path fill="url(#lgFoot)" opacity="0.85" d="M27 1.5l1.1 3.4 3.4 1.1-3.4 1.1L27 10.5l-1.1-3.4-3.4-1.1 3.4-1.1z"/><path fill="url(#lgFoot)" opacity="0.6" d="M26 20l.8 2.2 2.2.8-2.2.8L26 26l-.8-2.2-2.2-.8 2.2-.8z"/></svg>ЛЮМИР ФОТО</a><span>Весь выпускной сезон фотографа в&nbsp;одном сервисе</span></div><div class="foot__col"><b>Продукты</b><a href="index.html">Выпускные альбомы</a><a href="fotobuk.html">Фотокниги</a><a href="galerei.html">Галереи</a><a href="marketing.html">Презентация услуг</a><a href="crm.html">Продажи и&nbsp;учёт оплат</a></div><div class="foot__col"><b>Сервис</b><a href="how.html">Как&nbsp;это&nbsp;работает</a><a href="shablony.html">Шаблоны</a><a href="index.html#price">Цена</a><a href="faq.html">Частые вопросы</a><a href="https://fotoklass.lumir.photo/">Войти</a></div><div class="foot__col"><b>Связь</b><a href="https://t.me/lumirphoto_bot">Поддержка в&nbsp;Telegram</a><a href="https://t.me/lumir_photo">Канал в&nbsp;Telegram</a><a href="https://vk.ru/lumir.photo">ВКонтакте</a><a href="mailto:info@lumir.photo">info@lumir.photo</a></div><div class="foot__col"><b>Документы</b><a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Пользовательское соглашение</a><a href="consent.html">Согласия на&nbsp;обработку данных</a><a href="consent-by.html">Передача данных в&nbsp;Беларусь</a><a href="#lumir-choice" data-cookie-settings>Настройки cookie</a></div></div><p class="foot__copy">© 2026&nbsp;ООО «ЛЮМИР ФОТО» · ИНН 5257220960 · lumir.photo</p></div></footer>
+
+<div id="lumir-choice" class="lumir-choice" hidden><p>🍪&nbsp;Пользуясь сайтом, вы соглашаетесь с&nbsp;<a href="privacy.html">использованием cookies</a></p><button class="lumir-choice-btn" type="button" data-consent="all">Хорошо</button></div>
+<!-- ============================================ COOKIE CONSENT JS ============================================ -->
+<script>
+(function(){
+  var c=window.__lumirConsent, banner=document.getElementById('lumir-choice');
+  if(!banner||!c)return;
+  function show(){banner.removeAttribute('hidden')}
+  function hide(){banner.setAttribute('hidden','')}
+  banner.querySelectorAll('[data-consent]').forEach(function(b){
+    b.addEventListener('click',function(){c.set(b.getAttribute('data-consent'));hide()});
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();show()});
+  });
+  if(!c.get()||location.hash==='#lumir-choice')show();
+})();
+</script>
+  <script src="assets/compact/compact.js?v=1796038077"></script>
+  <script src="assets/compact/scenes.js?v=1796038077"></script>
+  <script src="assets/compact/comments.js?v=1796038077"></script>
+</body>
+</html>

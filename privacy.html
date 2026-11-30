@@ -1,297 +1,246 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" data-theme="dark" data-round="4">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Политика конфиденциальности — Lumir Photo</title>
-<meta name="description" content="Политика обработки персональных данных сервиса Lumir Photo и использование cookie." />
-<meta name="robots" content="noindex, nofollow, noarchive" />
-<meta name="theme-color" content="#7B72C8" />
-<link rel="icon" type="image/svg+xml" href="https://lumir.photo/favicon.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="https://lumir.photo/favicon.png" />
-<link rel="stylesheet" href="/fonts.css" />
-<style>
-:root {
-  --bg-cream: #F9F7F5;
-  --bg-dark: #2B2839;
-  --text-1: #2C2825;
-  --text-2: #504A44;
-  --text-3: #857E76;
-  --accent: #7B72C8;
-  --accent-hover: #6C63B5;
-  --border: rgba(44, 40, 37, 0.08);
-  --border-strong: rgba(44, 40, 37, 0.14);
-  --display: 'Montserrat', system-ui, -apple-system, sans-serif;
-  --body: 'Golos Text', system-ui, -apple-system, sans-serif;
-  --ease-fizz: cubic-bezier(0.37, 1, 0.74, 1);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  font-family: var(--body);
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--text-1);
-  background: linear-gradient(180deg, #EFEDF8 0%, #F4F0FA 8%, #F9F7F5 20%, #FBF8F6 35%, #F9F5F2 50%, #F5F0EE 62%, #F2ECEF 72%, #EFEDF8 85%, #EBE8F4 100%);
-  background-attachment: fixed;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  min-height: 100dvh;
-}
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  opacity: .018;
-  pointer-events: none;
-  z-index: 9999;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 256px;
-}
-img { max-width: 100%; display: block; height: auto; }
-a { color: inherit; text-decoration: none; }
-::selection { background: rgba(123,114,200,0.22); color: var(--text-1); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-/* nav — same shell as the landing, always in its scrolled state */
-.nav-wrap { position: sticky; top: 0; z-index: 100; padding: 16px 40px; background: transparent; border-bottom: 1px solid transparent; transition: background .2s ease, border-bottom-color .2s ease; }
-.nav-wrap.scrolled { background: var(--bg-cream); border-bottom-color: var(--border); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; max-width: 1400px; margin: 0 auto; }
-.nav-logo { display: flex; align-items: center; line-height: 1; flex-shrink: 0; }
-.nav-logo img { height: 20px; width: auto; }
-.nav-login { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; background: var(--accent); color: #fff; border-radius: 40px; padding: 11px 24px; transition: background .125s var(--ease-fizz), transform .125s var(--ease-fizz); white-space: nowrap; }
-.nav-login:hover { background: var(--accent-hover); }
-.nav-login:active { transform: scale(0.98); }
-
-/* document */
-.doc { max-width: 860px; margin: 0 auto; padding: 96px 60px 140px; }
-.doc h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 40px; text-wrap: balance; }
-.doc h2 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.015em; margin: 120px 0 32px; padding-top: 48px; border-top: 1px solid var(--border-strong); text-wrap: balance; }
-.doc h3 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; margin: 64px 0 20px; text-wrap: balance; }
-.doc h2 + h3 { margin-top: 40px; }
-.doc p { margin: 0 0 16px; color: var(--text-2); max-width: 72ch; text-wrap: pretty; }
-.doc ul { margin: 0 0 16px; padding-left: 24px; color: var(--text-2); max-width: 72ch; }
-.doc li { margin: 0 0 8px; }
-.doc li::marker { color: var(--accent); }
-.doc p a, .doc li a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(123,114,200,0.35); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color .125s var(--ease-fizz), text-decoration-color .125s var(--ease-fizz); overflow-wrap: anywhere; }
-.doc p a:hover, .doc li a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
-.doc strong { color: var(--text-1); font-weight: 600; }
-.doc code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: rgba(44,40,37,0.06); padding: 2px 6px; border-radius: 6px; color: var(--text-1); }
-
-.doc .doc-tw { overflow-x: auto; margin: 0 0 24px; }
-.doc table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.45; }
-.doc th, .doc td { border: 1px solid var(--border-strong); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--text-2); }
-.doc th { color: var(--text-1); font-weight: 600; }
-
-/* contents */
-
-/* footer — same as the landing */
-.footer { background: var(--bg-dark); color: rgba(255,255,255,0.6); padding: 72px 0 56px; }
-.container { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
-.footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1.15fr 0.8fr; gap: 40px; }
-.footer-brand .footer-logo { display: inline-block; margin-bottom: 18px; }
-.footer-brand .footer-logo img { height: 22px; width: auto; filter: brightness(0) invert(1); opacity: 0.95; }
-.footer-brand p { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.5); max-width: 42ch; margin: 0; }
-.footer-col h4 { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin: 0 0 16px; }
-.footer-col a:not(.footer-social) { display: block; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 10px; transition: color 0.15s; }
-.footer-col a:hover { color: #fff; }
-.footer-socials { display: flex; gap: 10px; margin-bottom: 14px; }
-.footer-social { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.7); transition: border-color .15s, color .15s; }
-.footer-social:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
-.footer-social svg { width: 18px; height: 18px; display: block; }
-.footer-brand p.footer-copy { margin: 22px 0 0; font-size: 12px; color: rgba(255,255,255,0.3); }
-
-@media (max-width: 760px) {
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-}
-@media (max-width: 640px) {
-  .nav-wrap { padding: 14px 20px; }
-  .doc { padding: 56px 20px 96px; }
-  .doc h1 { margin-bottom: 28px; }
-  .doc h2 { margin-top: 80px; padding-top: 36px; }
-  .doc h3 { margin-top: 48px; }
-  .container { padding: 0 20px; }
-}
-
-/* ── dark theme — same palette as the landing ─────────────── */
-[data-theme="dark"] {
-  --bg-cream: #14121D;
-  --bg-dark: #1C1927;
-  --text-1: #F0ECF6;
-  --text-2: #C5BDD6;
-  --text-3: #9990AE;
-  --accent: #9B8FE8;
-  --accent-hover: #8A7ED8;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-}
-[data-theme="dark"] body {
-  background-color: #0F0E15;
-  background-image:
-    radial-gradient(1200px 600px at 70% -10%, rgba(139,124,246,0.10), transparent 60%),
-    linear-gradient(rgba(139,124,246,0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139,124,246,0.07) 1px, transparent 1px);
-  background-size: auto, 72px 72px, 72px 72px;
-  background-attachment: fixed;
-  color: var(--text-1);
-}
-[data-theme="dark"] .nav-wrap.scrolled { background: rgba(22,19,35,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom-color: rgba(255,255,255,0.06); }
-[data-theme="dark"] .nav-logo img { filter: brightness(10); }
-[data-theme="dark"] .doc code { background: rgba(255,255,255,0.07); }
-[data-theme="dark"] .doc p a, [data-theme="dark"] .doc li a { text-decoration-color: rgba(155,143,232,0.4); }
-[data-theme="dark"] ::selection { background: rgba(155,143,232,0.28); color: var(--text-1); }
-
-/* ── nav links + theme toggle — same shell as the landing ─── */
-.nav-right { display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
-.nav-links { font-size: 17px; font-weight: 500; display: flex; gap: 28px; flex-shrink: 0; }
-.nav-links a { color: var(--text-2); text-decoration: none; transition: color .15s; white-space: nowrap; }
-.nav-links a:hover { color: var(--accent); }
-.theme-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 10px; border-radius: 999px; background: rgba(0,0,0,0.05); border: none; font-size: 14px; transition: background 0.2s; flex-shrink: 0; }
-.theme-toggle:hover { background: rgba(0,0,0,0.1); }
-[data-theme="dark"] .theme-toggle { background: rgba(255,255,255,0.08); }
-[data-theme="dark"] .theme-toggle:hover { background: rgba(255,255,255,0.12); }
-.theme-toggle-icon { line-height: 1; }
-@media (max-width: 860px) { .nav-links { display: none; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+  ANALYTICS KILL-SWITCH (staging)
+  Set to true ONLY before deploying to production (lumir.photo).
+  When false: Yandex Metrika + OpenPanel + session replay are all skipped.
+  Click-tracking handlers below already no-op when window.op is undefined.
+-->
+<script>window.ANALYTICS_ENABLED = false;</script>
+<!-- Cookie notice. Analytics (Metrika, OpenPanel, lumir_vid) runs for every visitor; the stored value only hides the banner. -->
 <script>
 (function(){
-  var saved = null;
-  try { saved = localStorage.getItem('lumir-theme'); } catch(e){}
-  document.documentElement.setAttribute('data-theme', saved || 'dark');
+  var KEY='lumir_cookie_consent';
+  window.__lumirConsent={
+    jobs:[], started:false,
+    get:function(){
+      var m=document.cookie.match(/(?:^|; )lumir_cookie_consent=([^;]*)/);
+      if(m)return m[1];
+      try{return localStorage.getItem(KEY)}catch(e){return null}
+    },
+    set:function(v){
+      var dom=/(^|\.)lumir\.photo$/.test(location.hostname)?'; Domain=.lumir.photo':'';
+      document.cookie=KEY+'='+v+dom+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+      try{localStorage.setItem(KEY,v)}catch(e){}
+      // shortcut: switching 'all' -> 'necessary' stops analytics from the next page load, not mid-page
+      if(v==='all')this.start();
+    },
+    onStart:function(fn){ if(this.started)fn(); else this.jobs.push(fn); },
+    start:function(){
+      if(this.started||!window.ANALYTICS_ENABLED)return;
+      this.started=true;
+      this.jobs.forEach(function(f){f()});
+    }
+  };
 })();
 </script>
-</head>
-<body>
-<div class="nav-wrap" id="nav"><div class="nav-inner">
-  <a href="/" class="nav-logo" aria-label="Lumir Photo"><img src="https://lumir.photo/logo-lumir-photo.png" alt="Lumir Photo" width="585" height="72" decoding="async" /></a>
-  <div class="nav-right">
-    <div class="nav-links">
-      <a href="/#pricing">Стоимость</a>
-      <a href="/#premium">Премиум</a>
-      <a href="/#how">Как работает</a>
-      <a href="/#faq">FAQ</a>
-    </div>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему"><span class="theme-toggle-icon" id="theme-toggle-icon">☀️</span></button>
-    <a href="https://fotoklass.lumir.photo/" class="nav-login">Войти</a>
-  </div>
-</div></div>
 
-<main class="doc">
-<h1>Политика обработки персональных данных (политика конфиденциальности)</h1>
-<p class="doc-edition"><em>Редакция от 27 ноября 2026 г.</em></p>
-<h3 id="s-1">1. Общие положения</h3>
-<p>1.1. Политика определяет порядок и условия обработки персональных данных пользователей интернет-сервиса «Люмир Фото» по адресу <a href="https://lumir.photo">https://lumir.photo</a> и на его поддоменах (далее — «Сервис») и меры по обеспечению их безопасности. Она применяется ко всем персональным данным, которые оператор получает от Пользователей в связи с использованием Сервиса.</p>
-<p>1.2. Оператор — ООО «ЛЮМИР ФОТО», ИНН 5257220960, КПП 525701001, ОГРН 1255200011516, адрес: 603070, Нижегородская область, г. Нижний Новгород, б-р Мира, д. 11, кв./офис 77 (далее — «Люмир Фото»). Адрес для вопросов об обработке персональных данных и реализации прав субъектов: <a href="mailto:info@lumir.photo">info@lumir.photo</a>.</p>
-<p>1.3. Политика опубликована в открытом доступе и доводится до Пользователя до начала использования Сервиса. Когда для обработки требуется согласие Пользователя, оно даётся отдельно в порядке пункта 2.5 и не считается данным в силу самого факта использования Сервиса. При несогласии с Политикой Пользователь обязан воздержаться от использования Сервиса.</p>
-<p>1.4. Политика является неотъемлемой частью Пользовательского соглашения (публичной оферты) Сервиса.</p>
-<p>1.5. Термины «Аккаунт», «Контент» и «Клиент» используются в значении Пользовательского соглашения. Пользователь — лицо, принявшее Пользовательское соглашение, а также посетитель сайта <a href="https://lumir.photo">https://lumir.photo</a>. Остальные термины — в значении Федерального закона «О персональных данных».</p>
-<h3 id="s-2">2. Цели, данные и основания обработки</h3>
-<p>2.1. Люмир Фото обрабатывает персональные данные Пользователя для следующих целей:</p>
-<div class="doc-tw"><table><thead><tr><th>Цель</th><th>Данные</th><th>Основание</th><th>Срок</th></tr></thead><tbody><tr><td>Регистрация, создание и администрирование Аккаунта; доступ к функциям Сервиса, в том числе платным</td><td>фамилия, имя, отчество (при наличии); адрес электронной почты; номер телефона (если указан); логин, хеш пароля, коды подтверждения; иная информация, которую Пользователь указал в профиле</td><td>Пользовательское соглашение</td><td>до удаления Аккаунта и 30 дней после</td></tr><tr><td>Исполнение Пользовательского соглашения: предоставление услуг, выставление счетов, обработка платежей, уведомления о состоянии услуг</td><td>данные Аккаунта; дата и время, сумма, способ и статус платежа; сведения платёжного сервиса (идентификатор транзакции, маскированный номер карты)</td><td>Пользовательское соглашение</td><td>до удаления Аккаунта и 30 дней после; платёжные документы — в сроки, установленные законом</td></tr><tr><td>Обработка обращений в службу поддержки</td><td>контактные данные, содержание обращения</td><td>Пользовательское соглашение</td><td>до удаления Аккаунта и 30 дней после</td></tr><tr><td>Сервисные сообщения: оплата, безопасность, изменение условий, технические работы</td><td>адрес электронной почты</td><td>Пользовательское соглашение</td><td>до удаления Аккаунта и 30 дней после</td></tr><tr><td>Рекламные материалы об акциях, тарифах и предложениях, рассылки</td><td>данные, перечисленные в разделе 4 Согласия на обработку персональных данных</td><td>согласие на получение рассылок</td><td>до отзыва согласия</td></tr><tr><td>Улучшение работы Сервиса, развитие новых функций, статистические и иные исследования</td><td>IP-адрес; сведения о браузере, операционной системе и устройстве; данные cookie; параметры сессии, время доступа; действия в Сервисе (просмотренные страницы, клики, настройки), запись действий на странице</td><td>обезличенные данные — без согласия, в статистических и исследовательских целях; аналитические файлы cookie — согласие</td><td>до 12 месяцев</td></tr><tr><td>Персонализация Сервиса на основе истории использования; проведение опросов; обучающие материалы о возможностях Сервиса и работе с ним</td><td>фамилия, имя, отчество; адрес электронной почты; номер телефона; название студии; сведения о тарифе и истории использования</td><td>согласие Пользователя (раздел 1 Согласия)</td><td>до отзыва согласия, но не дольше существования Аккаунта и 30 дней после его удаления</td></tr><tr><td>Автоматическое создание и связывание учётных записей и проектов при переходе с сайта партнёра</td><td>данные, перечисленные в разделе 3 Согласия на обработку персональных данных</td><td>согласие, данное при переходе</td><td>в сроки, указанные в согласии</td></tr><tr><td>Соблюдение требований законодательства: бухгалтерский и налоговый учёт, отчётность, ответы на законные запросы государственных органов</td><td>в объёме, которого требует закон</td><td>закон</td><td>в сроки, установленные законом</td></tr></tbody></table></div>
-<p>2.2. Люмир Фото не обрабатывает персональные данные способом, несовместимым с указанными целями.</p>
-<p>2.3. Люмир Фото вправе обрабатывать персональные данные также для осуществления своих прав и законных интересов или прав и законных интересов третьих лиц, если при этом не нарушаются права и свободы Пользователя.</p>
-<p>2.4. Люмир Фото не запрашивает и не обрабатывает специальные категории персональных данных (расовая и национальная принадлежность, политические взгляды, религиозные или философские убеждения, состояние здоровья, интимная жизнь) и не осуществляет биометрическую идентификацию, то есть установление личности человека по его биометрическим данным.</p>
-<p>2.5. Согласие Пользователя оформляется отдельным документом: «Согласие на обработку персональных данных» (<a href="https://lumir.photo/consent.html">https://lumir.photo/consent.html</a>), где у каждого согласия свой раздел и своя отметка, либо отдельным текстом, который показывается в момент действия, требующего согласия. Оно подтверждается отметкой в отдельном поле формы, нажатием кнопки в баннере cookie либо иным способом, позволяющим подтвердить факт его получения.</p>
-<p>2.6. Пользователь вправе в любой момент отозвать согласие, направив уведомление на адрес из пункта 1.2 либо в настройках Аккаунта. Люмир Фото вправе продолжить обработку без согласия при наличии оснований, предусмотренных законом.</p>
-<h3 id="s-3">3. Контент и данные клиентов</h3>
-<p>3.1. Контент может содержать персональные данные Пользователя и третьих лиц (изображения людей, имена и фамилии, подписи, описания), а также данные клиентов Пользователя, которым он открывает доступ к Контенту (адрес электронной почты, имя, избранное, комментарии, данные заказа). Пользователь размещает такие данные на свой риск и под свою ответственность и подтверждает, что обладает необходимыми правами и согласиями. Оператором таких данных является Пользователь; Люмир Фото обрабатывает их по его поручению (часть 3 статьи 6 Федерального закона «О персональных данных») исключительно для предоставления функций Сервиса, соблюдает их конфиденциальность и удаляет вместе с Контентом. Так же обрабатываются фотографии проекта, полученные с сайта партнёра. Сроки хранения Контента установлены Пользовательским соглашением. Изображения людей обрабатываются только как Контент; Люмир Фото не извлекает из них данные для иной обработки.</p>
-<p>3.2. Для автоматической вёрстки альбомов Сервис автоматически обрабатывает изображения, в том числе группирует фотографии одного проекта по сходству лиц. Такая обработка не направлена на установление личности человека: сопоставление с внешними базами данных не производится, признаки лиц используются только внутри проекта Пользователя, хранятся на серверах Люмир Фото на территории Российской Федерации, третьим лицам не передаются и удаляются вместе с фотографией.</p>
-<p>3.3. Контент не используется для обучения моделей машинного обучения и в рекламных материалах без отдельного согласия Пользователя.</p>
-<p>3.4. Люмир Фото не осуществляет целенаправленную обработку персональных данных несовершеннолетних без согласия их законных представителей. Ответственность за размещение персональных данных несовершеннолетних в составе Контента и получение согласия их законных представителей несёт Пользователь, разместивший такой Контент. Требования законного представителя об удалении фотографии или данных ребёнка рассматриваются по пункту 7.6 Пользовательского соглашения.</p>
-<h3 id="s-4">4. Порядок и сроки обработки</h3>
-<p>4.1. Люмир Фото обрабатывает персональные данные с использованием средств автоматизации и без них и совершает следующие действия: сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (предоставление, доступ), обезличивание, блокирование, удаление, уничтожение.</p>
-<p>4.2. Персональные данные хранятся в форме, позволяющей определить субъекта, не дольше, чем этого требуют цели обработки, если более длительный срок не предусмотрен законом или договором с Пользователем.</p>
-<p>4.3. Люмир Фото прекращает обработку и уничтожает персональные данные по достижении целей обработки, истечении сроков хранения, при удалении Аккаунта или отзыве согласия в срок, не превышающий 30 дней, если нет иных законных оснований для обработки.</p>
-<p>4.4. Резервные копии, содержащие удалённые персональные данные, перезаписываются в срок, не превышающий 90 дней с момента удаления. Доступ к данным в резервных копиях ограничен и используется только для восстановления работоспособности Сервиса.</p>
-<h3 id="s-5">5. Передача персональных данных</h3>
-<p>5.1. Люмир Фото передаёт персональные данные третьим лицам, если Пользователь дал на это согласие; если передача необходима для исполнения договора с Пользователем (например, платёжным сервисам для обработки платежей); если передача предусмотрена законом; если она необходима для защиты прав и законных интересов Люмир Фото или третьих лиц и не нарушает права и свободы Пользователя.</p>
-<p>5.2. По команде Пользователя результаты обработки и идентификаторы учётной записи и проекта передаются владельцу сайта партнёра, с которого Пользователь перешёл в Сервис. По команде Пользователя макет и данные заказа передаются типографии, которую он выбрал.</p>
-<p>5.3. Люмир Фото может поручать обработку персональных данных третьим лицам (обработчикам) по договорам, которые обязывают их соблюдать конфиденциальность и обеспечивать безопасность данных: хостинг-провайдеру, платёжному сервису, сервису отправки электронных писем, а на сайте lumir.photo — ООО «ЯНДЕКС» (сервис «Яндекс Метрика»). Люмир Фото остаётся ответственным перед Пользователем за действия таких лиц и обеспечивает уровень защиты не ниже собственного.</p>
-<p>5.4. Запись, систематизация, накопление, хранение и уточнение персональных данных граждан Российской Федерации ведутся в базах данных на территории Российской Федерации. Серверы Сервиса размещены в дата-центре на территории Российской Федерации.</p>
-<h3 id="s-6">6. Файлы cookie</h3>
-<p>6.1. Сервис использует файлы cookie и аналогичные технологии. Необходимые и функциональные файлы cookie используются без согласия Пользователя. Согласие на аналитические файлы cookie Пользователь даёт нажатием кнопки в баннере при первом посещении и может изменить в настройках cookie либо в браузере; при запрете некоторые функции Сервиса могут работать некорректно. Перечень файлов cookie, сроки их хранения и порядок управления ими приведены в Приложении 1.</p>
-<h3 id="s-7">7. Меры по защите персональных данных</h3>
-<p>7.1. Люмир Фото принимает необходимые и достаточные организационные и технические меры для защиты персональных данных от неправомерного или случайного доступа, уничтожения, изменения, блокирования, копирования, предоставления, распространения и иных неправомерных действий: назначено лицо, ответственное за организацию обработки и безопасность персональных данных; приняты локальные акты; ограничен состав сотрудников с доступом к данным; применяются средства защиты информации (антивирусная защита, межсетевые экраны, шифрование каналов связи); данные хранятся в защищённых информационных системах; программное обеспечение регулярно обновляется, уязвимости анализируются, события безопасности отслеживаются; ведётся резервное копирование.</p>
-<p>7.2. При нарушении безопасности персональных данных Люмир Фото устраняет последствия, принимает меры против повторения и уведомляет Роскомнадзор (в течение 24 часов — об инциденте, в течение 72 часов — о результатах расследования), а при необходимости — субъектов персональных данных.</p>
-<h3 id="s-8">8. Права субъекта персональных данных</h3>
-<p>8.1. Пользователь вправе: получать информацию об обработке своих персональных данных (наличие данных у Люмир Фото, цели и основания обработки, категории данных, сроки); требовать уточнения, блокирования или уничтожения данных, если они неполные, устаревшие, неточные, незаконно получены или не нужны для заявленной цели; отозвать согласие; требовать прекращения обработки — Люмир Фото прекращает её в течение 10 рабочих дней с даты получения требования, если закон не разрешает продолжить обработку; обжаловать действия или бездействие Люмир Фото в Роскомнадзор или в суд; пользоваться иными правами, предусмотренными законом.</p>
-<p>8.2. Запрос направляется на адрес электронной почты из пункта 1.2 и содержит сведения, позволяющие идентифицировать Пользователя, и суть требования. Люмир Фото отвечает на запрос о предоставлении сведений в течение 10 рабочих дней с даты получения запроса; срок может быть продлён не более чем на 5 рабочих дней с уведомлением о причинах. Неполные, устаревшие и неточные данные уточняются, а незаконно полученные или не нужные для заявленной цели — уничтожаются в течение 7 рабочих дней со дня получения подтверждающих сведений.</p>
-<p>8.3. Запрос лица, чьи данные обрабатываются по поручению Пользователя (пункт 3.1), Люмир Фото передаёт Пользователю и содействует ему в исполнении запроса средствами Сервиса.</p>
-<h3 id="s-9">9. Заключительные положения</h3>
-<p>9.1. Политика действует бессрочно до замены новой редакцией. Люмир Фото вправе вносить в неё изменения; новая редакция вступает в силу с момента размещения в Сервисе, если в ней не указано иное. Дата действующей редакции указана в начале Политики.</p>
-<p>9.2. Вопросы, не урегулированные Политикой, регулируются Пользовательским соглашением и законодательством Российской Федерации.</p>
-<h2 id="cookies">Приложение 1. Файлы cookie</h2>
-<p>1. Приложение описывает, какие файлы cookie и аналогичные технологии Люмир Фото использует на сайте <a href="https://lumir.photo">https://lumir.photo</a> и его поддоменах (далее — «Сайт»), для каких целей и как ими управлять.</p>
-<p>2. Файлы cookie — небольшие фрагменты данных, которые Сайт сохраняет в браузере на устройстве Пользователя. При следующих обращениях браузер передаёт их обратно, и Сайт узнаёт Пользователя между страницами и посещениями. К файлам cookie приравниваются локальное хранилище браузера и пиксели (счётчики) сервисов статистики. Сессионные файлы cookie удаляются при закрытии браузера, постоянные — по истечении срока или при удалении Пользователем. Собственные файлы cookie устанавливает Сайт, сторонние — подключённые к нему сервисы.</p>
-<p>3. Необходимые. Обеспечивают вход в Сервис, поддержание сессии, защиту от подделки запросов, доступ к галерее по ссылке или PIN-коду и запоминание выбора Пользователя в отношении cookie (например, bff_sid, share_session, файлы cookie сервера входа id.lumir.photo). Без них Сервис не работает. Хранятся в течение сессии или до выхода из Сервиса; выбор в отношении cookie — 12 месяцев. Используются без согласия Пользователя.</p>
-<p>4. Функциональные. Сохраняют настройки интерфейса: язык, тему оформления, вид списков, показанные подсказки. Хранятся до очистки хранилища браузера. Данные третьим лицам не передаются.</p>
-<p>5. Аналитические. Позволяют собирать статистику использования Сервиса и находить ошибки: обезличенный идентификатор посетителя (lumir_vid) и идентификаторы собственной системы аналитики Люмир Фото, размещённой на его серверах в дата-центре в Москве. На сайте lumir.photo также работает сервис «Яндекс Метрика» (ООО «ЯНДЕКС»). Аналитика может включать запись действий посетителя на странице. Хранятся до 12 месяцев. Используются с согласия Пользователя.</p>
-<p>6. В галереях и портфолио, которые Пользователь открывает своим клиентам, используются только необходимые и функциональные файлы cookie.</p>
-<p>7. При первом посещении Сайта показывается баннер с кнопками «Принять все» и «Только необходимые». До нажатия кнопки аналитические файлы cookie не устанавливаются. Продолжение использования Сайта без нажатия кнопки согласием не считается. Выбор хранится 12 месяцев и действует на всех поддоменах Сайта. Изменить его можно в любой момент по ссылке «Настройки cookie» в нижней части Сайта.</p>
-<p>8. Пользователь может удалить файлы cookie или запретить их установку в настройках браузера (раздел «Конфиденциальность» или «Файлы cookie»). При отключении необходимых файлов cookie вход в Сервис и работа галерей станут невозможны. Отключение аналитических файлов cookie на работу Сервиса не влияет.</p>
-<p>9. Трансграничная передача данных, собираемых с помощью файлов cookie, не осуществляется.</p>
-<p>10. При добавлении новых категорий файлов cookie согласие Пользователя запрашивается повторно.</p>
-</main>
-
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="/" class="footer-logo" aria-label="Lumir Photo"><img src="https://lumir.photo/logo-lumir-photo.png" alt="Lumir Photo" width="585" height="72" loading="lazy" decoding="async" /></a>
-        <p>Автоверстка школьных альбомов<br>Больше съёмок, меньше рутины ✨</p>
-        <p class="footer-copy">© 2026 Lumir Photo</p>
-        <p class="footer-copy" style="margin-top:6px">ООО «ЛЮМИР ФОТО» · ИНН 5257220960 · ОГРН 1255200011516</p>
-      </div>
-      <div class="footer-col">
-        <h4>Продукт</h4>
-        <a href="/#pricing">Стоимость</a>
-        <a href="/#how">Как работает</a>
-        <a href="https://fotoklass.lumir.photo/">Попробовать</a>
-      </div>
-      <div class="footer-col">
-        <h4>Документы</h4>
-        <a href="/privacy.html">Политика конфиденциальности</a>
-        <a href="/terms.html">Пользовательское соглашение</a>
-        <a href="/consent.html">Согласия на обработку данных</a>
-      </div>
-      <div class="footer-col">
-        <h4>Связь</h4>
-        <div class="footer-socials">
-          <a href="https://t.me/lumir_photo" class="footer-social" aria-label="Telegram-канал">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.2c-.3-.3-.7-.3-1.1-.2L3.3 10.7c-.4.2-.7.6-.7 1.1 0 .5.3.9.8 1l4 1.2 1.6 5.2c.1.3.4.6.7.7.1 0 .2 0 .3 0 .3 0 .6-.1.8-.4l2.3-2.6 4.4 3.2c.2.1.4.2.6.2.1 0 .2 0 .3 0 .4-.1.7-.4.8-.8l3-13.6c.1-.4 0-.8-.3-1zM10 14.5l-.6 3.6-1.3-4.2 8.7-6.1L10 14.5z"/></svg>
-          </a>
-          <a href="https://vk.ru/lumir.photo" class="footer-social" aria-label="ВКонтакте">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 6.8c.2-.6 0-1-.8-1h-2.7c-.7 0-1 .4-1.2.8 0 0-1.4 3.4-3.4 5.6-.6.6-.9.8-1.3.8-.2 0-.5-.2-.5-.8V6.8c0-.7-.2-1-.8-1H6.7c-.4 0-.7.3-.7.6 0 .7 1 .8 1.1 2.7v4.1c0 .9-.2 1.1-.5 1.1-.9 0-3.2-3.4-4.5-7.3-.3-.8-.5-1.1-1.2-1.1H-2c-.8 0-.9.4-.9.8 0 .7.9 4.4 4.4 9.2 2.4 3.3 5.7 5.1 8.7 5.1 1.8 0 2.1-.4 2.1-1.1v-2.5c0-.8.2-1 .7-1 .4 0 1.2.2 2.9 1.9 2 2 2.3 2.9 3.4 2.9h2.7c.8 0 1.1-.4.9-1.1-.2-.7-1.1-1.8-2.3-3-.6-.8-1.6-1.6-1.9-2-.4-.5-.3-.7 0-1.2 0 0 3.4-4.8 3.8-6.4z"/></svg>
-          </a>
-          <a href="mailto:info@lumir.photo" class="footer-social" aria-label="Email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2z"/><path d="M22 8l-10 6L2 8"/></svg>
-          </a>
-        </div>
-        <a href="https://t.me/lumirphoto_bot">Поддержка</a>
-      </div>
-    </div>
-  </div>
-</footer>
-<script>
-(function(){var n=document.getElementById('nav');function u(){n.classList.toggle('scrolled',window.scrollY>8)}window.addEventListener('scroll',u,{passive:true});u();})();
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+window.__lumirConsent.onStart(function(){
+(function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108151104', 'ym');
+ym(108151104, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+});
 </script>
+<noscript><div><img src="https://mc.yandex.ru/watch/108151104" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<!-- lumir_vid cookie -->
 <script>
-(function(){
-  var btn = document.getElementById('theme-toggle');
-  var icon = document.getElementById('theme-toggle-icon');
-  if (!btn) return;
-  function get(){ return document.documentElement.getAttribute('data-theme') || 'dark'; }
-  function paint(){ icon.textContent = get() === 'dark' ? '☀️' : '🌙'; }
-  paint();
-  btn.addEventListener('click', function(){
-    var next = get() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('lumir-theme', next); } catch(e){}
-    paint();
+window.__lumirConsent.onStart(function(){
+  var COOKIE='lumir_vid';
+  var STORAGE='lumir_vid';
+  var DOMAIN='.lumir.photo';
+  var MAX_AGE=31536000;
+  function readCookie(name){
+    var m=document.cookie.match(new RegExp('(?:^|; )'+name.replace(/[.$?*|{}()[\]\\\/+^]/g,'\\$&')+'=([^;]*)'));
+    return m?decodeURIComponent(m[1]):null;
+  }
+  function writeCookie(name,value){
+    var secure=location.protocol==='https:'?'; Secure':'';
+    document.cookie=name+'='+encodeURIComponent(value)+'; Domain='+DOMAIN+'; Path=/; Max-Age='+MAX_AGE+'; SameSite=Lax'+secure;
+  }
+  function readStorage(){try{return localStorage.getItem(STORAGE)}catch(e){return null}}
+  function writeStorage(v){try{localStorage.setItem(STORAGE,v)}catch(e){}}
+  function uuid(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+      var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);
+    });
+  }
+  var url=new URLSearchParams(location.search).get('lvid');
+  var cookie=readCookie(COOKIE);
+  var storage=readStorage();
+  var vid=url||cookie||storage||uuid();
+  if(vid!==cookie)writeCookie(COOKIE,vid);
+  if(vid!==storage)writeStorage(vid);
+  window.__lumir_vid=vid;
+});
+</script>
+
+<!-- OpenPanel analytics -->
+<script>
+window.__lumirConsent.onStart(function(){
+  var s = document.createElement('script');
+  s.src = 'https://analytics.lumir.photo/op1.js';
+  s.defer = true; s.async = true;
+  document.head.appendChild(s);
+  window.op = window.op || function(...args){(window.op.q=window.op.q||[]).push(args)};
+  window.op('init', {
+    clientId: '130e4715-f1e8-4eb6-bbc4-d4d03e0646e4',
+    apiUrl: 'https://analytics.lumir.photo/api',
+    trackScreenViews: true,
+    trackOutgoingLinks: true,
+    trackAttributes: true,
+    filter: function(payload){
+      try{
+        var p=payload&&payload.properties?payload.properties:{};
+        var qs={};
+        var url=p.__path?String(p.__path):(location.pathname+location.search);
+        try{
+          var u=new URL(url, location.origin);
+          var allow=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','rb_clickid','gclid','yclid','lvid'];
+          u.searchParams.forEach(function(v,k){if(allow.indexOf(k)!==-1)qs[k]=v});
+          u.searchParams.forEach(function(_,k){u.searchParams.delete(k)});
+          Object.keys(qs).forEach(function(k){u.searchParams.set(k,qs[k])});
+          if(p.__path)p.__path=u.pathname+u.search;
+        }catch(e){}
+      }catch(e){}
+      return true;
+    },
+    sessionReplay: {
+      enabled: true,
+      maskAllInputs: false,
+      maskAllText: false,
+      scriptUrl: 'https://lumir.photo/op1-replay.js'
+    }
   });
+  if(window.__lumir_vid){
+    window.op('setGlobalProperties', { lumir_vid: window.__lumir_vid });
+  }
+  window.op('track', 'landing_visit', { path: location.pathname, referrer: document.referrer || null });
+  setTimeout(function(){
+    window.op('track', 'landing_engaged_10s', { path: location.pathname });
+  }, 10000);
+});
+// analytics runs for every visitor from the first page view (owner's decision 27.11); the banner only informs
+window.__lumirConsent.start();
+</script>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Политика конфиденциальности — Люмир Фото</title>
+  <meta name="description" content="Политика обработки персональных данных (политика конфиденциальности) сервиса Люмир Фото (ООО «ЛЮМИР ФОТО»).">
+  <link rel="canonical" href="https://lumir.photo/privacy.html">
+  <meta name="theme-color" content="#0F0E15">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Люмир Фото">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://lumir.photo/privacy.html">
+  <meta property="og:title" content="Политика конфиденциальности — Люмир Фото">
+  <meta property="og:description" content="Политика обработки персональных данных (политика конфиденциальности) сервиса Люмир Фото (ООО «ЛЮМИР ФОТО»).">
+  <meta property="og:image" content="https://lumir.photo/og-main.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Люмир Фото: коротко о сервисе для ИИ-ассистентов">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="assets/compact/site.css?v=1796038077">
+  <link rel="stylesheet" href="assets/compact/sections-b.css?v=1796038077">
+  <link rel="stylesheet" href="assets/compact/scenes.css?v=1796038077">
+  <link rel="stylesheet" href="assets/compact/compact.css?v=1796038077">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lumir.photo/#org","name":"Люмир Фото","alternateName":["Люмир","Lumir","Lumir Photo"],"url":"https://lumir.photo/","logo":"https://lumir.photo/favicon.png","email":"info@lumir.photo","legalName":"ООО «ЛЮМИР ФОТО»","taxID":"5257220960","address":{"@type":"PostalAddress","addressLocality":"Нижний Новгород","addressCountry":"RU"},"sameAs":["https://t.me/lumir_photo","https://vk.ru/lumir.photo"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Люмир Фото","item":"https://lumir.photo/"},{"@type":"ListItem","position":2,"name":"Политика конфиденциальности","item":"https://lumir.photo/privacy.html"}]}]}</script>
+</head>
+<body class="is-product is-doc">
+  <header class="top" id="top" data-name="Шапка">
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap"><div class="top__row"><div class="top__brand"><a class="logo" href="index.html"><svg class="logo__mark" viewBox="0 0 34 30" aria-hidden="true"><defs><linearGradient id="lgTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C0FF"/><stop offset="1" stop-color="#3D66E8"/></linearGradient></defs><path fill="url(#lgTop)" d="M13 3l2.4 8.1 8.1 2.4-8.1 2.4L13 24l-2.4-8.1-8.1-2.4 8.1-2.4z"/><path fill="url(#lgTop)" opacity="0.85" d="M27 1.5l1.1 3.4 3.4 1.1-3.4 1.1L27 10.5l-1.1-3.4-3.4-1.1 3.4-1.1z"/><path fill="url(#lgTop)" opacity="0.6" d="M26 20l.8 2.2 2.2.8-2.2.8L26 26l-.8-2.2-2.2-.8 2.2-.8z"/></svg>ЛЮМИР ФОТО</a></div><nav class="mnav" id="mnav" aria-label="Меню"><div class="dd"><button class="mnav__a" type="button" aria-expanded="false">Продукты<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd__menu"><a class="dd__item" href="index.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="dd__t">Выпускные альбомы<small>Школа и&nbsp;сад: ученики отбирают фото, Люмир верстает</small></span></a><a class="dd__item" href="fotobuk.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M16 8.2C16 7 15 6 13.8 6c-.8 0-1.4.3-1.8.9-.4-.6-1-.9-1.8-.9C9 6 8 7 8 8.2c0 .6.3 1.2.7 1.6C10 11.1 12 13 12 13s2-1.9 3.3-3.1c.4-.4.7-1 .7-1.7z"/></svg></span><span class="dd__t">Фотокниги<small>Семья, путешествие, любая съёмка: книга собирается сама</small></span></a><a class="dd__item" href="galerei.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg></span><span class="dd__t">Галереи<small>Готовая съёмка по&nbsp;ссылке для&nbsp;красивой передачи клиенту</small></span><span class="badge badge--beta">бета</span></a><a class="dd__item" href="marketing.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span class="dd__t">Презентация услуг<small>Ваши услуги, цены и&nbsp;портфолио по&nbsp;одной ссылке</small></span></a><a class="dd__item" href="crm.html"><span class="dd__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="dd__t">Продажи и&nbsp;учёт оплат<small>Кто что&nbsp;заказал и&nbsp;сколько заплатил, сводка по&nbsp;всем классам сразу</small></span><span class="badge badge--soon">скоро</span></a></div></div><a class="mnav__a" href="shablony.html">Шаблоны</a><a class="mnav__a" href="index.html#price">Цена</a><a class="mnav__a" href="index.html#faq">Вопросы</a><a class="mnav__a mnav__login cta cta--hero" href="https://fotoklass.lumir.photo/" data-go="signup">Войти</a></nav><button class="burger" type="button" aria-label="Меню" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button></div>
+      <p class="crumbs doc-crumbs"><a href="index.html">Люмир Фото</a> · Политика конфиденциальности</p>
+    </div>
+  </header>
+  <main><div class="wrap"><nav class="doc-nav" aria-label="Документы"><b>Политика конфиденциальности</b> · <a href="terms.html">Пользовательское соглашение</a> · <a href="consent.html">Согласия на&nbsp;обработку данных</a> · <a href="consent-by.html">Передача данных в&nbsp;Беларусь</a></nav><article class="doc"><h1>Политика обработки персональных данных (политика конфиденциальности)</h1>
+<p class="doc-edition"><em>Редакция от&nbsp;27&nbsp;ноября 2026&nbsp;г.</em></p>
+<h3 id="s-1">1. Общие положения</h3>
+<p>1.1. Политика определяет порядок и&nbsp;условия обработки персональных данных пользователей интернет-сервиса «Люмир Фото» по&nbsp;адресу <a href="index.html">https://lumir.photo</a> и&nbsp;на&nbsp;его&nbsp;поддоменах (далее&nbsp;— «Сервис») и&nbsp;меры по&nbsp;обеспечению их&nbsp;безопасности. Она применяется ко&nbsp;всем персональным данным, которые оператор получает от&nbsp;Пользователей в&nbsp;связи с&nbsp;использованием Сервиса.</p>
+<p>1.2. Оператор&nbsp;— ООО «ЛЮМИР ФОТО», ИНН 5257220960, КПП 525701001, ОГРН 1255200011516, адрес: 603070, Нижегородская область, г. Нижний Новгород, б-р Мира, д. 11, кв./офис 77 (далее&nbsp;— «Люмир Фото»). Адрес для&nbsp;вопросов об&nbsp;обработке персональных данных и&nbsp;реализации прав субъектов: <a href="mailto:info@lumir.photo">info@lumir.photo</a>.</p>
+<p>1.3. Политика опубликована в&nbsp;открытом доступе и&nbsp;доводится до&nbsp;Пользователя до&nbsp;начала использования Сервиса. Когда для&nbsp;обработки требуется согласие Пользователя, оно даётся отдельно в&nbsp;порядке пункта 2.5&nbsp;и&nbsp;не&nbsp;считается данным в&nbsp;силу самого факта использования Сервиса. При&nbsp;несогласии с&nbsp;Политикой Пользователь обязан воздержаться от&nbsp;использования Сервиса.</p>
+<p>1.4. Политика является неотъемлемой частью Пользовательского соглашения (публичной оферты) Сервиса.</p>
+<p>1.5. Термины «Аккаунт», «Контент» и&nbsp;«Клиент» используются в&nbsp;значении Пользовательского соглашения. Пользователь&nbsp;— лицо, принявшее Пользовательское соглашение, а&nbsp;также посетитель сайта <a href="index.html">https://lumir.photo</a>. Остальные термины&nbsp;— в&nbsp;значении Федерального закона «О&nbsp;персональных данных».</p>
+<h3 id="s-2">2. Цели, данные и&nbsp;основания обработки</h3>
+<p>2.1. Люмир Фото обрабатывает персональные данные Пользователя для&nbsp;следующих целей:</p>
+<div class="doc-tw"><table><thead><tr><th>Цель</th><th>Данные</th><th>Основание</th><th>Срок</th></tr></thead><tbody><tr><td>Регистрация, создание и&nbsp;администрирование Аккаунта; доступ к&nbsp;функциям Сервиса, в&nbsp;том числе платным</td><td>фамилия, имя, отчество (при&nbsp;наличии); адрес электронной почты; номер телефона (если указан); логин, хеш пароля, коды подтверждения; иная информация, которую Пользователь указал в&nbsp;профиле</td><td>Пользовательское соглашение</td><td>до&nbsp;удаления Аккаунта и&nbsp;30&nbsp;дней после</td></tr><tr><td>Исполнение Пользовательского соглашения: предоставление услуг, выставление счетов, обработка платежей, уведомления о&nbsp;состоянии услуг</td><td>данные Аккаунта; дата и&nbsp;время, сумма, способ и&nbsp;статус платежа; сведения платёжного сервиса (идентификатор транзакции, маскированный номер карты)</td><td>Пользовательское соглашение</td><td>до&nbsp;удаления Аккаунта и&nbsp;30&nbsp;дней после; платёжные документы&nbsp;— в&nbsp;сроки, установленные законом</td></tr><tr><td>Обработка обращений в&nbsp;службу поддержки</td><td>контактные данные, содержание обращения</td><td>Пользовательское соглашение</td><td>до&nbsp;удаления Аккаунта и&nbsp;30&nbsp;дней после</td></tr><tr><td>Сервисные сообщения: оплата, безопасность, изменение условий, технические работы</td><td>адрес электронной почты</td><td>Пользовательское соглашение</td><td>до&nbsp;удаления Аккаунта и&nbsp;30&nbsp;дней после</td></tr><tr><td>Рекламные материалы об&nbsp;акциях, тарифах и&nbsp;предложениях, рассылки</td><td>данные, перечисленные в&nbsp;разделе 4&nbsp;Согласия на&nbsp;обработку персональных данных</td><td>согласие на&nbsp;получение рассылок</td><td>до&nbsp;отзыва согласия</td></tr><tr><td>Улучшение работы Сервиса, развитие новых функций, статистические и&nbsp;иные исследования</td><td>IP-адрес; сведения о&nbsp;браузере, операционной системе и&nbsp;устройстве; данные cookie; параметры сессии, время доступа; действия в&nbsp;Сервисе (просмотренные страницы, клики, настройки), запись действий на&nbsp;странице</td><td>обезличенные данные&nbsp;— без&nbsp;согласия, в&nbsp;статистических и&nbsp;исследовательских целях; аналитические файлы cookie&nbsp;— согласие</td><td>до&nbsp;12&nbsp;месяцев</td></tr><tr><td>Персонализация Сервиса на&nbsp;основе истории использования; проведение опросов; обучающие материалы о&nbsp;возможностях Сервиса и&nbsp;работе с&nbsp;ним</td><td>фамилия, имя, отчество; адрес электронной почты; номер телефона; название студии; сведения о&nbsp;тарифе и&nbsp;истории использования</td><td>согласие Пользователя (раздел 1&nbsp;Согласия)</td><td>до&nbsp;отзыва согласия, но&nbsp;не&nbsp;дольше существования Аккаунта и&nbsp;30&nbsp;дней после его&nbsp;удаления</td></tr><tr><td>Автоматическое создание и&nbsp;связывание учётных записей и&nbsp;проектов при&nbsp;переходе с&nbsp;сайта партнёра</td><td>данные, перечисленные в&nbsp;разделе 3&nbsp;Согласия на&nbsp;обработку персональных данных</td><td>согласие, данное при&nbsp;переходе</td><td>в&nbsp;сроки, указанные в&nbsp;согласии</td></tr><tr><td>Соблюдение требований законодательства: бухгалтерский и&nbsp;налоговый учёт, отчётность, ответы на&nbsp;законные запросы государственных органов</td><td>в&nbsp;объёме, которого требует закон</td><td>закон</td><td>в&nbsp;сроки, установленные законом</td></tr></tbody></table></div>
+<p>2.2. Люмир Фото не&nbsp;обрабатывает персональные данные способом, несовместимым с&nbsp;указанными целями.</p>
+<p>2.3. Люмир Фото вправе обрабатывать персональные данные также для&nbsp;осуществления своих прав и&nbsp;законных интересов или&nbsp;прав и&nbsp;законных интересов третьих лиц, если при&nbsp;этом не&nbsp;нарушаются права и&nbsp;свободы Пользователя.</p>
+<p>2.4. Люмир Фото не&nbsp;запрашивает и&nbsp;не&nbsp;обрабатывает специальные категории персональных данных (расовая и&nbsp;национальная принадлежность, политические взгляды, религиозные или&nbsp;философские убеждения, состояние здоровья, интимная жизнь) и&nbsp;не&nbsp;осуществляет биометрическую идентификацию, то есть установление личности человека по&nbsp;его&nbsp;биометрическим данным.</p>
+<p>2.5. Согласие Пользователя оформляется отдельным документом: «Согласие на&nbsp;обработку персональных данных» (<a href="consent.html">consent.html</a>), где у&nbsp;каждого согласия свой раздел и&nbsp;своя отметка, либо отдельным текстом, который показывается в&nbsp;момент действия, требующего согласия. Оно подтверждается отметкой в&nbsp;отдельном поле формы, нажатием кнопки в&nbsp;баннере cookie либо иным способом, позволяющим подтвердить факт его&nbsp;получения.</p>
+<p>2.6. Пользователь вправе в&nbsp;любой момент отозвать согласие, направив уведомление на&nbsp;адрес из&nbsp;пункта 1.2&nbsp;либо в&nbsp;настройках Аккаунта. Люмир Фото вправе продолжить обработку без&nbsp;согласия при&nbsp;наличии оснований, предусмотренных законом.</p>
+<h3 id="s-3">3. Контент и&nbsp;данные клиентов</h3>
+<p>3.1. Контент может содержать персональные данные Пользователя и&nbsp;третьих лиц (изображения людей, имена и&nbsp;фамилии, подписи, описания), а&nbsp;также данные клиентов Пользователя, которым он открывает доступ к&nbsp;Контенту (адрес электронной почты, имя, избранное, комментарии, данные заказа). Пользователь размещает такие данные на&nbsp;свой риск и&nbsp;под&nbsp;свою ответственность и&nbsp;подтверждает, что&nbsp;обладает необходимыми правами и&nbsp;согласиями. Оператором таких данных является Пользователь; Люмир Фото обрабатывает их&nbsp;по&nbsp;его&nbsp;поручению (часть 3&nbsp;статьи 6&nbsp;Федерального закона «О&nbsp;персональных данных») исключительно для&nbsp;предоставления функций Сервиса, соблюдает их&nbsp;конфиденциальность и&nbsp;удаляет вместе с&nbsp;Контентом. Так же&nbsp;обрабатываются фотографии проекта, полученные с&nbsp;сайта партнёра. Сроки хранения Контента установлены Пользовательским соглашением. Изображения людей обрабатываются только как&nbsp;Контент; Люмир Фото не&nbsp;извлекает из&nbsp;них данные для&nbsp;иной обработки.</p>
+<p>3.2. Для&nbsp;автоматической вёрстки альбомов Сервис автоматически обрабатывает изображения, в&nbsp;том числе группирует фотографии одного проекта по&nbsp;сходству лиц. Такая обработка не&nbsp;направлена на&nbsp;установление личности человека: сопоставление с&nbsp;внешними базами данных не&nbsp;производится, признаки лиц используются только внутри проекта Пользователя, хранятся на&nbsp;серверах Люмир Фото на&nbsp;территории Российской Федерации, третьим лицам не&nbsp;передаются и&nbsp;удаляются вместе с&nbsp;фотографией.</p>
+<p>3.3. Контент не&nbsp;используется для&nbsp;обучения моделей машинного обучения и&nbsp;в&nbsp;рекламных материалах без&nbsp;отдельного согласия Пользователя.</p>
+<p>3.4. Люмир Фото не&nbsp;осуществляет целенаправленную обработку персональных данных несовершеннолетних без&nbsp;согласия их&nbsp;законных представителей. Ответственность за&nbsp;размещение персональных данных несовершеннолетних в&nbsp;составе Контента и&nbsp;получение согласия их&nbsp;законных представителей несёт Пользователь, разместивший такой Контент. Требования законного представителя об&nbsp;удалении фотографии или&nbsp;данных ребёнка рассматриваются по&nbsp;пункту 7.6&nbsp;Пользовательского соглашения.</p>
+<h3 id="s-4">4. Порядок и&nbsp;сроки обработки</h3>
+<p>4.1. Люмир Фото обрабатывает персональные данные с&nbsp;использованием средств автоматизации и&nbsp;без&nbsp;них и&nbsp;совершает следующие действия: сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (предоставление, доступ), обезличивание, блокирование, удаление, уничтожение.</p>
+<p>4.2. Персональные данные хранятся в&nbsp;форме, позволяющей определить субъекта, не&nbsp;дольше, чем этого требуют цели обработки, если более длительный срок не&nbsp;предусмотрен законом или&nbsp;договором с&nbsp;Пользователем.</p>
+<p>4.3. Люмир Фото прекращает обработку и&nbsp;уничтожает персональные данные по&nbsp;достижении целей обработки, истечении сроков хранения, при&nbsp;удалении Аккаунта или&nbsp;отзыве согласия в&nbsp;срок, не&nbsp;превышающий 30&nbsp;дней, если нет иных законных оснований для&nbsp;обработки.</p>
+<p>4.4. Резервные копии, содержащие удалённые персональные данные, перезаписываются в&nbsp;срок, не&nbsp;превышающий 90&nbsp;дней с&nbsp;момента удаления. Доступ к&nbsp;данным в&nbsp;резервных копиях ограничен и&nbsp;используется только для&nbsp;восстановления работоспособности Сервиса.</p>
+<h3 id="s-5">5. Передача персональных данных</h3>
+<p>5.1. Люмир Фото передаёт персональные данные третьим лицам, если Пользователь дал на&nbsp;это&nbsp;согласие; если передача необходима для&nbsp;исполнения договора с&nbsp;Пользователем (например, платёжным сервисам для&nbsp;обработки платежей); если передача предусмотрена законом; если она необходима для&nbsp;защиты прав и&nbsp;законных интересов Люмир Фото или&nbsp;третьих лиц и&nbsp;не&nbsp;нарушает права и&nbsp;свободы Пользователя.</p>
+<p>5.2. По&nbsp;команде Пользователя результаты обработки и&nbsp;идентификаторы учётной записи и&nbsp;проекта передаются владельцу сайта партнёра, с&nbsp;которого Пользователь перешёл в&nbsp;Сервис. По&nbsp;команде Пользователя макет и&nbsp;данные заказа передаются типографии, которую он выбрал.</p>
+<p>5.3. Люмир Фото может поручать обработку персональных данных третьим лицам (обработчикам) по&nbsp;договорам, которые обязывают их&nbsp;соблюдать конфиденциальность и&nbsp;обеспечивать безопасность данных: хостинг-провайдеру, платёжному сервису, сервису отправки электронных писем, а&nbsp;на&nbsp;сайте lumir.photo&nbsp;— ООО «ЯНДЕКС» (сервис «Яндекс Метрика»). Люмир Фото остаётся ответственным перед Пользователем за&nbsp;действия таких лиц и&nbsp;обеспечивает уровень защиты не&nbsp;ниже собственного.</p>
+<p>5.4. Запись, систематизация, накопление, хранение и&nbsp;уточнение персональных данных граждан Российской Федерации ведутся в&nbsp;базах данных на&nbsp;территории Российской Федерации. Серверы Сервиса размещены в&nbsp;дата-центре на&nbsp;территории Российской Федерации.</p>
+<h3 id="s-6">6. Файлы cookie</h3>
+<p>6.1. Сервис использует файлы cookie и&nbsp;аналогичные технологии. Необходимые и&nbsp;функциональные файлы cookie используются без&nbsp;согласия Пользователя. Согласие на&nbsp;аналитические файлы cookie Пользователь даёт нажатием кнопки в&nbsp;баннере при&nbsp;первом посещении и&nbsp;может изменить в&nbsp;настройках cookie либо в&nbsp;браузере; при&nbsp;запрете некоторые функции Сервиса могут работать некорректно. Перечень файлов cookie, сроки их&nbsp;хранения и&nbsp;порядок управления ими приведены в&nbsp;Приложении 1.</p>
+<h3 id="s-7">7. Меры по&nbsp;защите персональных данных</h3>
+<p>7.1. Люмир Фото принимает необходимые и&nbsp;достаточные организационные и&nbsp;технические меры для&nbsp;защиты персональных данных от&nbsp;неправомерного или&nbsp;случайного доступа, уничтожения, изменения, блокирования, копирования, предоставления, распространения и&nbsp;иных неправомерных действий: назначено лицо, ответственное за&nbsp;организацию обработки и&nbsp;безопасность персональных данных; приняты локальные акты; ограничен состав сотрудников с&nbsp;доступом к&nbsp;данным; применяются средства защиты информации (антивирусная защита, межсетевые экраны, шифрование каналов связи); данные хранятся в&nbsp;защищённых информационных системах; программное обеспечение регулярно обновляется, уязвимости анализируются, события безопасности отслеживаются; ведётся резервное копирование.</p>
+<p>7.2. При&nbsp;нарушении безопасности персональных данных Люмир Фото устраняет последствия, принимает меры против повторения и&nbsp;уведомляет Роскомнадзор (в&nbsp;течение 24&nbsp;часов&nbsp;— об&nbsp;инциденте, в&nbsp;течение 72&nbsp;часов&nbsp;— о&nbsp;результатах расследования), а&nbsp;при&nbsp;необходимости&nbsp;— субъектов персональных данных.</p>
+<h3 id="s-8">8. Права субъекта персональных данных</h3>
+<p>8.1. Пользователь вправе: получать информацию об&nbsp;обработке своих персональных данных (наличие данных у&nbsp;Люмир Фото, цели и&nbsp;основания обработки, категории данных, сроки); требовать уточнения, блокирования или&nbsp;уничтожения данных, если они неполные, устаревшие, неточные, незаконно получены или&nbsp;не&nbsp;нужны для&nbsp;заявленной цели; отозвать согласие; требовать прекращения обработки&nbsp;— Люмир Фото прекращает её&nbsp;в&nbsp;течение 10&nbsp;рабочих дней с&nbsp;даты получения требования, если закон не&nbsp;разрешает продолжить обработку; обжаловать действия или&nbsp;бездействие Люмир Фото в&nbsp;Роскомнадзор или&nbsp;в&nbsp;суд; пользоваться иными правами, предусмотренными законом.</p>
+<p>8.2. Запрос направляется на&nbsp;адрес электронной почты из&nbsp;пункта 1.2&nbsp;и&nbsp;содержит сведения, позволяющие идентифицировать Пользователя, и&nbsp;суть требования. Люмир Фото отвечает на&nbsp;запрос о&nbsp;предоставлении сведений в&nbsp;течение 10&nbsp;рабочих дней с&nbsp;даты получения запроса; срок может быть продлён не&nbsp;более чем на&nbsp;5&nbsp;рабочих дней с&nbsp;уведомлением о&nbsp;причинах. Неполные, устаревшие и&nbsp;неточные данные уточняются, а&nbsp;незаконно полученные или&nbsp;не&nbsp;нужные для&nbsp;заявленной цели&nbsp;— уничтожаются в&nbsp;течение 7&nbsp;рабочих дней со&nbsp;дня получения подтверждающих сведений.</p>
+<p>8.3. Запрос лица, чьи данные обрабатываются по&nbsp;поручению Пользователя (пункт 3.1), Люмир Фото передаёт Пользователю и&nbsp;содействует ему в&nbsp;исполнении запроса средствами Сервиса.</p>
+<h3 id="s-9">9. Заключительные положения</h3>
+<p>9.1. Политика действует бессрочно до&nbsp;замены новой редакцией. Люмир Фото вправе вносить в&nbsp;неё изменения; новая редакция вступает в&nbsp;силу с&nbsp;момента размещения в&nbsp;Сервисе, если в&nbsp;ней не&nbsp;указано иное. Дата действующей редакции указана в&nbsp;начале Политики.</p>
+<p>9.2. Вопросы, не&nbsp;урегулированные Политикой, регулируются Пользовательским соглашением и&nbsp;законодательством Российской Федерации.</p>
+<h2 id="cookies">Приложение 1. Файлы cookie</h2>
+<p>1. Приложение описывает, какие файлы cookie и&nbsp;аналогичные технологии Люмир Фото использует на&nbsp;сайте <a href="index.html">https://lumir.photo</a> и&nbsp;его&nbsp;поддоменах (далее&nbsp;— «Сайт»), для&nbsp;каких целей и&nbsp;как&nbsp;ими управлять.</p>
+<p>2. Файлы cookie&nbsp;— небольшие фрагменты данных, которые Сайт сохраняет в&nbsp;браузере на&nbsp;устройстве Пользователя. При&nbsp;следующих обращениях браузер передаёт их&nbsp;обратно, и&nbsp;Сайт узнаёт Пользователя между страницами и&nbsp;посещениями. К&nbsp;файлам cookie приравниваются локальное хранилище браузера и&nbsp;пиксели (счётчики) сервисов статистики. Сессионные файлы cookie удаляются при&nbsp;закрытии браузера, постоянные&nbsp;— по&nbsp;истечении срока или&nbsp;при&nbsp;удалении Пользователем. Собственные файлы cookie устанавливает Сайт, сторонние&nbsp;— подключённые к&nbsp;нему сервисы.</p>
+<p>3. Необходимые. Обеспечивают вход в&nbsp;Сервис, поддержание сессии, защиту от&nbsp;подделки запросов, доступ к&nbsp;галерее по&nbsp;ссылке или&nbsp;PIN-коду и&nbsp;запоминание выбора Пользователя в&nbsp;отношении cookie (например, bff_sid, share_session, файлы cookie сервера входа id.lumir.photo). Без&nbsp;них Сервис не&nbsp;работает. Хранятся в&nbsp;течение сессии или&nbsp;до&nbsp;выхода из&nbsp;Сервиса; выбор в&nbsp;отношении cookie&nbsp;— 12&nbsp;месяцев. Используются без&nbsp;согласия Пользователя.</p>
+<p>4. Функциональные. Сохраняют настройки интерфейса: язык, тему оформления, вид списков, показанные подсказки. Хранятся до&nbsp;очистки хранилища браузера. Данные третьим лицам не&nbsp;передаются.</p>
+<p>5. Аналитические. Позволяют собирать статистику использования Сервиса и&nbsp;находить ошибки: обезличенный идентификатор посетителя (lumir_vid) и&nbsp;идентификаторы собственной системы аналитики Люмир Фото, размещённой на&nbsp;его&nbsp;серверах в&nbsp;дата-центре в&nbsp;Москве. На&nbsp;сайте lumir.photo также работает сервис «Яндекс Метрика» (ООО «ЯНДЕКС»). Аналитика может включать запись действий посетителя на&nbsp;странице. Хранятся до&nbsp;12&nbsp;месяцев. Используются с&nbsp;согласия Пользователя.</p>
+<p>6. В&nbsp;галереях и&nbsp;портфолио, которые Пользователь открывает своим клиентам, используются только необходимые и&nbsp;функциональные файлы cookie.</p>
+<p>7. При&nbsp;первом посещении Сайта показывается баннер с&nbsp;кнопками «Принять все» и&nbsp;«Только необходимые». До&nbsp;нажатия кнопки аналитические файлы cookie не&nbsp;устанавливаются. Продолжение использования Сайта без&nbsp;нажатия кнопки согласием не&nbsp;считается. Выбор хранится 12&nbsp;месяцев и&nbsp;действует на&nbsp;всех поддоменах Сайта. Изменить его&nbsp;можно в&nbsp;любой момент по&nbsp;ссылке «Настройки cookie» в&nbsp;нижней части Сайта.</p>
+<p>8. Пользователь может удалить файлы cookie или&nbsp;запретить их&nbsp;установку в&nbsp;настройках браузера (раздел «Конфиденциальность» или&nbsp;«Файлы cookie»). При&nbsp;отключении необходимых файлов cookie вход в&nbsp;Сервис и&nbsp;работа галерей станут невозможны. Отключение аналитических файлов cookie на&nbsp;работу Сервиса не&nbsp;влияет.</p>
+<p>9. Трансграничная передача данных, собираемых с&nbsp;помощью файлов cookie, не&nbsp;осуществляется.</p>
+<p>10. При&nbsp;добавлении новых категорий файлов cookie согласие Пользователя запрашивается повторно.</p>
+</article></div></main>
+<footer class="foot" id="foot"><div class="wrap"><div class="foot__grid"><div class="foot__col"><a class="logo" href="index.html"><svg class="logo__mark" viewBox="0 0 34 30" aria-hidden="true"><defs><linearGradient id="lgFoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C0FF"/><stop offset="1" stop-color="#3D66E8"/></linearGradient></defs><path fill="url(#lgFoot)" d="M13 3l2.4 8.1 8.1 2.4-8.1 2.4L13 24l-2.4-8.1-8.1-2.4 8.1-2.4z"/><path fill="url(#lgFoot)" opacity="0.85" d="M27 1.5l1.1 3.4 3.4 1.1-3.4 1.1L27 10.5l-1.1-3.4-3.4-1.1 3.4-1.1z"/><path fill="url(#lgFoot)" opacity="0.6" d="M26 20l.8 2.2 2.2.8-2.2.8L26 26l-.8-2.2-2.2-.8 2.2-.8z"/></svg>ЛЮМИР ФОТО</a><span>Весь выпускной сезон фотографа в&nbsp;одном сервисе</span></div><div class="foot__col"><b>Продукты</b><a href="index.html">Выпускные альбомы</a><a href="fotobuk.html">Фотокниги</a><a href="galerei.html">Галереи</a><a href="marketing.html">Презентация услуг</a><a href="crm.html">Продажи и&nbsp;учёт оплат</a></div><div class="foot__col"><b>Сервис</b><a href="how.html">Как&nbsp;это&nbsp;работает</a><a href="shablony.html">Шаблоны</a><a href="index.html#price">Цена</a><a href="faq.html">Частые вопросы</a><a href="https://fotoklass.lumir.photo/">Войти</a></div><div class="foot__col"><b>Связь</b><a href="https://t.me/lumirphoto_bot">Поддержка в&nbsp;Telegram</a><a href="https://t.me/lumir_photo">Канал в&nbsp;Telegram</a><a href="https://vk.ru/lumir.photo">ВКонтакте</a><a href="mailto:info@lumir.photo">info@lumir.photo</a></div><div class="foot__col"><b>Документы</b><a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Пользовательское соглашение</a><a href="consent.html">Согласия на&nbsp;обработку данных</a><a href="consent-by.html">Передача данных в&nbsp;Беларусь</a><a href="#lumir-choice" data-cookie-settings>Настройки cookie</a></div></div><p class="foot__copy">© 2026&nbsp;ООО «ЛЮМИР ФОТО» · ИНН 5257220960 · lumir.photo</p></div></footer>
+
+<div id="lumir-choice" class="lumir-choice" hidden><p>🍪&nbsp;Пользуясь сайтом, вы соглашаетесь с&nbsp;<a href="privacy.html">использованием cookies</a></p><button class="lumir-choice-btn" type="button" data-consent="all">Хорошо</button></div>
+<!-- ============================================ COOKIE CONSENT JS ============================================ -->
+<script>
+(function(){
+  var c=window.__lumirConsent, banner=document.getElementById('lumir-choice');
+  if(!banner||!c)return;
+  function show(){banner.removeAttribute('hidden')}
+  function hide(){banner.setAttribute('hidden','')}
+  banner.querySelectorAll('[data-consent]').forEach(function(b){
+    b.addEventListener('click',function(){c.set(b.getAttribute('data-consent'));hide()});
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();show()});
+  });
+  if(!c.get()||location.hash==='#lumir-choice')show();
 })();
 </script>
+  <script src="assets/compact/compact.js?v=1796038077"></script>
+  <script src="assets/compact/scenes.js?v=1796038077"></script>
+  <script src="assets/compact/comments.js?v=1796038077"></script>
 </body>
 </html>

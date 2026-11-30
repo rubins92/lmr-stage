@@ -1,0 +1,130 @@
+/* PART L2 extras over site.css (L1). Base classes (.card, .ph-video, .ph-pic, .kicker, .sub, .caps, .cta, .price, .chat, .foot) live in site.css. */
+
+/* #galleries: two columns, one kicker over both */
+section.card.card--duo { display: block; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.duo__col { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.duo__col .ph-pic { width: 100%; aspect-ratio: 16 / 9; margin-bottom: 26px; }
+section.card .duo__col h2 { font-size: 30px; line-height: 1.2; }
+.duo__col .cta { margin-top: 30px; }
+
+/* #price: no media, offer left, figure tile right */
+section.card.card--price { display: block; }
+.price { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.price__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.price__tile::after { content: ''; position: absolute; right: -40px; top: -40px; width: 260px; height: 220px; pointer-events: none; background-image: radial-gradient(var(--gold-dot) 1.3px, transparent 1.7px); background-size: 18px 18px; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); animation: ink 9s ease-in-out -2s infinite; }
+html[data-theme="light"] .price__tile::after { background-image: radial-gradient(rgba(255,255,255,0.8) 1.3px, transparent 1.7px); }
+.price__tile > * { position: relative; }
+.price__tile { position: relative; overflow: hidden; border-radius: var(--r-lg); padding: 36px 40px; background-color: #2A2318; background-image: radial-gradient(ellipse 80% 70% at 20% 0%, rgba(232,180,92,0.35), transparent 70%); background-size: 100% 100%; box-shadow: 0 0 40px rgba(232,180,92,0.18); }
+html[data-theme="light"] .price__tile { background-color: #FFE45C; background-image: radial-gradient(ellipse 80% 70% at 20% 0%, rgba(255,255,255,0.5), transparent 70%), linear-gradient(120deg, #FFE45C, #FFB23F); background-size: 100% 100%, 100% 100%; box-shadow: 0 18px 40px rgba(224,168,0,0.25); }
+.price__num { background: linear-gradient(90deg, #F0C878, #D89A3E); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 8px; }
+html[data-theme="light"] .price__num { background: none; color: #16151C; }
+html[data-theme="light"] .price__unit, html[data-theme="light"] .price__tail { color: #3A2E05; }
+#price .kicker { background: linear-gradient(90deg, #F0C878, #D89A3E); color: #1E1608; box-shadow: 0 0 30px rgba(232,180,92,0.35); }
+html[data-theme="light"] #price .kicker { background: #FFF3B0; color: #5A4300; box-shadow: none; }
+.price__unit { font-size: 18px; line-height: 1.45; color: var(--ink); margin-bottom: 22px; }
+.price__tail { font-size: 16px; line-height: 1.45; color: var(--ink); }
+
+/* #support: heading over the chat-agent card */
+section.support { padding: 0 0 112px; scroll-margin-top: calc(var(--toc-h) + 24px); }
+section.support h2 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; }
+section.support .chat { margin-top: 30px; gap: 20px; }
+.chat__chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chat__chip { font: 500 15px/1 var(--font); color: var(--brand-ink); background: var(--tint); border: 0; border-radius: var(--r-pill); padding: 10px 16px; cursor: pointer; }
+.chat__chip:hover { background: var(--tint-2); }
+.chat__input input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: 16px var(--font); color: var(--ink); outline: none; }
+.chat__input input::placeholder { color: var(--muted); }
+.chat__input:focus-within { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.chat__send { width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; border-radius: var(--r-pill); background: var(--brand); color: #fff; cursor: pointer; }
+.chat__send svg { width: 18px; height: 18px; }
+
+/* footer links */
+.foot__links { display: flex; gap: 20px; }
+.foot__links a { color: var(--muted); }
+.foot__links a:hover { color: var(--brand-ink); }
+
+
+/* ===== Баннер цены v2: оффер + «билет» ===== */
+section.card--price .price { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 40px; padding: 48px; border: 1px solid rgba(232,180,92,0.28); background-color: #17141A; background-image: radial-gradient(ellipse 60% 90% at 100% 0%, rgba(232,180,92,0.20), transparent 70%), radial-gradient(ellipse 50% 80% at 0% 100%, rgba(90,130,255,0.14), transparent 70%); box-shadow: 0 30px 80px rgba(0,0,0,0.45), 0 0 60px rgba(232,180,92,0.10); overflow: hidden; position: relative; }
+html[data-theme="light"] section.card--price .price { background-color: #FFFFFF; border-color: #F2E2A6; background-image: radial-gradient(ellipse 60% 90% at 100% 0%, rgba(255,214,60,0.30), transparent 70%), radial-gradient(ellipse 50% 80% at 0% 100%, rgba(47,91,216,0.08), transparent 70%); box-shadow: 0 30px 60px rgba(224,168,0,0.16); }
+section.card--price h2 { font-size: 40px; }
+.grad--gold { background: linear-gradient(90deg, #F0C878, #D89A3E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="light"] .grad--gold { background: linear-gradient(90deg, #E0A800, #C27A00); -webkit-background-clip: text; background-clip: text; }
+.perks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.perks li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(240,236,246,0.04); border: 1px solid rgba(232,180,92,0.16); font-size: 15px; color: var(--body); }
+.perks li b { color: var(--ink); font-weight: 600; }
+.perks li span { font-size: 18px; line-height: 1; }
+html[data-theme="light"] .perks li { background: #FFFBEA; border-color: #F2E2A6; }
+.cta--gold { background: linear-gradient(90deg, #F0C878, #D89A3E) !important; color: #1E1608 !important; box-shadow: 0 0 30px rgba(232,180,92,0.35) !important; }
+html[data-theme="light"] .cta--gold { background: #FFDD2D !important; color: #16151C !important; box-shadow: 0 12px 28px rgba(224,168,0,0.28) !important; }
+/* билет с перфорацией */
+.ticket { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 32px 30px 26px; border-radius: 22px; background: linear-gradient(160deg, #2D2414, #1E1A14 70%); border: 1px solid rgba(232,180,92,0.35); box-shadow: 0 0 40px rgba(232,180,92,0.18); transform: rotate(1.5deg); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.ticket:hover { transform: rotate(0deg) translateY(-4px); }
+.ticket::after { content: ''; position: absolute; right: -30px; top: -30px; width: 220px; height: 200px; pointer-events: none; background-image: radial-gradient(var(--gold-dot) 1.3px, transparent 1.7px); background-size: 16px 16px; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); animation: ink 9s ease-in-out -2s infinite; }
+html[data-theme="light"] .ticket { background: linear-gradient(120deg, #FFE45C, #FFB23F); border-color: transparent; box-shadow: 0 24px 50px rgba(224,168,0,0.28); }
+html[data-theme="light"] .ticket::after { background-image: radial-gradient(rgba(255,255,255,0.85) 1.3px, transparent 1.7px); }
+.ticket__label { font: 800 12px/1 var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-ink); }
+html[data-theme="light"] .ticket__label { color: #5A4300; }
+.ticket .price__num { font-size: 76px; margin: 10px 0 6px; }
+.ticket .price__unit { margin: 0; font-size: 16px; color: var(--body); }
+.ticket .price__tail { margin: 0; font-size: 14px; color: var(--muted); }
+html[data-theme="light"] .ticket .price__unit, html[data-theme="light"] .ticket .price__tail { color: #3A2E05; }
+.ticket__cut { position: relative; height: 0; border-top: 2px dashed rgba(232,180,92,0.35); margin: 0 -30px; }
+.ticket__cut::before, .ticket__cut::after { content: ''; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: #17141A; }
+.ticket__cut::before { left: -12px; } .ticket__cut::after { right: -12px; }
+html[data-theme="light"] .ticket__cut { border-top-color: rgba(58,46,5,0.25); }
+html[data-theme="light"] .ticket__cut::before, html[data-theme="light"] .ticket__cut::after { background: #FFFFFF; }
+@media (max-width: 900px) { section.card--price .price { grid-template-columns: 1fr; padding: 28px; } .perks { grid-template-columns: 1fr; } .ticket { transform: none; } }
+.perks li { display: block; position: relative; padding: 13px 14px 13px 46px; line-height: 1.35; }
+.perks li span { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); }
+section.card--price h2 { font-size: 38px; text-wrap: balance; }
+
+/* ===== Баннер цены v3: три плитки ===== */
+.prem { position: relative; overflow: hidden; padding: 52px; border-radius: 28px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.prem::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 50% 70% at 0% 0%, rgba(232,180,92,0.14), transparent 70%), radial-gradient(ellipse 45% 70% at 100% 100%, rgba(90,130,255,0.16), transparent 70%); }
+.prem > * { position: relative; }
+.prem__head { max-width: 760px; }
+.prem__head h2 { font-size: 42px; line-height: 1.1; text-wrap: balance; }
+.prem__head .sub { margin-top: 14px; }
+.prem__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.tile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 188px; padding: 24px 24px 22px; border-radius: 22px; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.tile:hover { transform: translateY(-4px); }
+.tile__ic { position: absolute; right: 18px; top: 16px; font-size: 30px; line-height: 1; transform: rotate(8deg); }
+.tile__label { font: 800 11px/1 var(--display); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.8; }
+.tile__num { margin-top: auto; font: 800 40px/1.05 var(--display); letter-spacing: -0.02em; white-space: nowrap; }
+.tile__text { font-size: 15px; line-height: 1.35; opacity: 0.85; }
+.tile--gift { background: linear-gradient(145deg, #F4D48C, #D89A3E); color: #1E1608; box-shadow: 0 18px 40px rgba(232,180,92,0.28); }
+.tile--free { background: linear-gradient(145deg, var(--brand), var(--brand-2)); color: #fff; box-shadow: var(--shadow-brand); }
+.tile--free::after { content: '✦'; position: absolute; right: 64px; top: 22px; font-size: 14px; opacity: 0.8; animation: twinkle 3.6s ease-in-out infinite; }
+.tile--price { background: var(--paper-2); border: 1px solid var(--line); color: var(--ink); }
+.tile--price .tile__num { color: var(--gold-ink); }
+html[data-theme="light"] .tile--gift { background: linear-gradient(145deg, #FFE45C, #FFC83F); color: #16151C; box-shadow: 0 18px 40px rgba(224,168,0,0.22); }
+html[data-theme="light"] .tile--price .tile__num { color: var(--brand-ink); }
+.prem__chips { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.prem__chips li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 15px; font-weight: 500; }
+.prem__foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.prem__foot .price__btns { margin: 0; }
+.prem__note { max-width: 360px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+@media (max-width: 900px) { .prem { padding: 28px; } .prem__tiles { grid-template-columns: 1fr; } .tile { min-height: 150px; } .prem__head h2 { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) { .tile--free::after { animation: none; } }
+
+/* ===== v16: плитки в одной гамме — общая поверхность, цвет только в цифрах и значках ===== */
+.tile, .tile--gift, .tile--free, .tile--price, html[data-theme="light"] .tile--gift { background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+.tile__ic { position: static; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 10px; border-radius: 14px; font-size: 22px; transform: none; }
+.tile__label { color: var(--muted); opacity: 1; }
+.tile__text { color: var(--body); opacity: 1; }
+.tile__num { margin-top: 14px; }
+.tile--gift .tile__ic { background: rgba(232,180,92,0.16); }
+.tile--gift .tile__num { color: var(--gold-ink); }
+.tile--price .tile__ic { background: var(--tint); }
+.tile--price .tile__num, html[data-theme="light"] .tile--price .tile__num { color: var(--ink); }
+/* ретушь подсвечена мягко: градиентная рамка и свечение, без заливки */
+.tile--free { border: 1px solid transparent; background: linear-gradient(var(--paper-2), var(--paper-2)) padding-box, linear-gradient(135deg, var(--accent), var(--brand-2), var(--margin)) border-box; box-shadow: 0 0 40px var(--glow); }
+.tile--free .tile__ic { background: var(--tint-2); }
+.tile--free .tile__num { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tile--free::after { color: var(--accent); top: 26px; right: 26px; font-size: 16px; }
+html[data-theme="light"] .tile--gift .tile__ic { background: #FFF3B0; }
+html[data-theme="light"] .tile--gift .tile__num { color: #B27A00; }
+/* фон баннера: одно мягкое синее свечение вместо золота с синим */
+.prem::before { background: radial-gradient(ellipse 60% 80% at 100% 0%, var(--glow), transparent 70%); }
+.prem__chips li { background: var(--paper-2); border: 1px solid var(--line); }

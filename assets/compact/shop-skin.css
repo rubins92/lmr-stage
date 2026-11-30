@@ -1,0 +1,7 @@
+/* витрина шаблонов в шапке и подвале нового лендинга */
+/* заголовок витрины в 3 строки на десктопе: «Шаблоны выпускных / альбомов бесплатно / в Люмире» */
+.tshop-page .ts-hero h1 { font-size: clamp(34px, 3.45vw, 50px); line-height: 1.06; }
+/* кнопки первого экрана: главная как на лендинге, авторские — золотая пилюля на плотном фоне (точки не просвечивают) */
+.tshop-page .ts-hero .cta--hero, .tshop-page .ts-final-box .cta--hero { height: 58px; padding: 0 32px; font: 600 17px/1 var(--font); letter-spacing: 0; text-transform: none; }
+.tshop-page .ts-btn-gold-ghost { min-height: 58px; padding: 0 30px; border-radius: 999px; background: #17141A; font: 600 17px/1 var(--font); letter-spacing: 0; text-transform: none; position: relative; z-index: 1; }
+.tshop-page .ts-btn-gold-ghost:hover { background: #221C1A; }
