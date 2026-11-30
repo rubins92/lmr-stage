@@ -186,7 +186,7 @@
   function bindTrack(root) {
     root.querySelectorAll('a[href*="fotoklass.lumir.photo"]').forEach(function (a) {
       a.addEventListener('click', function () {
-        track('cta_to_app_clicked', { href: a.href, label: (a.textContent || '').trim().slice(0, 80), location: 'templates_shop_' + (a.dataset.loc || (a.closest('.nav-wrap, .nav-overlay') ? 'nav' : a.closest('footer') ? 'footer' : 'other')), template: cur && lb.open ? cur.title : null });
+        track('cta_to_app_clicked', { href: a.href, label: (a.textContent || '').replace(/[✧✦]/g, '').trim().slice(0, 80), location: 'templates_shop_' + (a.dataset.loc || (a.closest('.mnav, .nav-wrap, .nav-overlay') ? 'nav' : a.closest('footer') ? 'footer' : 'other')), template: cur && lb.open ? cur.title : null });
       });
     });
   }
