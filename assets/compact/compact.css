@@ -337,3 +337,8 @@ p, li, .sub, .caps li, .faq p, .tile__text, .prod p { text-wrap: pretty; }
 .lumir-choice a { color: #B9C8FF; text-decoration: underline; text-underline-offset: 2px; }
 .lumir-choice-btn { border: 0; border-radius: 999px; padding: 8px 20px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); color: #fff; font: 600 13px/1 var(--font); cursor: pointer; }
 @media (max-width: 640px) { .lumir-choice { left: 10px; right: 10px; bottom: 10px; width: auto; } }
+
+/* чат: подпись, куда уйдёт вопрос, и живые каналы */
+.chat__hint { margin: 0; color: var(--muted); font: 400 14px/1.45 var(--font); }
+.chat__channels a { padding: 8px 14px; border-radius: var(--r-pill); background: var(--bg); color: var(--body); font-size: 14px; font-weight: 500; text-decoration: none; }
+.chat__channels a:hover { color: var(--brand-ink); }

@@ -20,6 +20,25 @@
     if (burger) burger.addEventListener('click', function () { root.classList.toggle('menu-open'); });
     [].forEach.call(document.querySelectorAll('.mnav a'), function (a) { a.addEventListener('click', function () { root.classList.remove('menu-open'); }); });
 
+    /* чат поддержки: вопрос открывается в Telegram-боте готовым текстом. Сам текст в аналитику не шлём */
+    [].forEach.call(document.querySelectorAll('.chat'), function (chat) {
+      var input = chat.querySelector('.chat__input input'), send = chat.querySelector('.chat__send');
+      if (!input || !send) return;
+      function ask(text, via) {
+        text = (text || '').replace(/[\u00a0\s]+/g, ' ').trim().slice(0, 1000);
+        if (!text) { input.focus(); return; }
+        try { if (window.op) window.op('track', 'chat_question_to_telegram', { via: via, page: location.pathname }); } catch (e) {}
+        var a = document.createElement('a');
+        a.href = 'https://t.me/lumirphoto_bot?text=' + encodeURIComponent(text); a.target = '_blank'; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+      send.addEventListener('click', function () { ask(input.value, 'input'); });
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); ask(input.value, 'input'); } });
+      [].forEach.call(chat.querySelectorAll('.chat__chip'), function (c) {
+        c.addEventListener('click', function () { ask(c.textContent, 'chip'); });
+      });
+    });
+
     /* лента этапов: липкая + активный этап */
     var toc = document.querySelector('nav.toc'), sent = document.querySelector('.toc-sentinel');
     if (toc && sent && 'IntersectionObserver' in window)

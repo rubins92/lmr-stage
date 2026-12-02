@@ -28,6 +28,7 @@ def main():
     flat, problems = {}, []
     for fn in PAGES:
         h = open(os.path.join(root, fn), encoding='utf-8').read()
+        h = re.sub(r'\s*<script src="assets/compact/comments\.js[^"]*"></script>', '', h)  # комментарии команды на прод не идут
         # ассеты страницы: явные пути и картинки сцен (url() в --img считается от assets/compact/scenes.css)
         for rel in set(re.findall(r'(?<![\w.])/?(assets/[\w/.\-]+\.' + ASSET + ')', h)):
             flat.setdefault(rel.split('/')[-1], set()).add(rel)
