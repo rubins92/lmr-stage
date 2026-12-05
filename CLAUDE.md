@@ -36,6 +36,8 @@ git push origin main
 - **Don't push files >20 MB.** GitHub rejects them.
 - **Don't delete sections** without explicit user instruction.
 - **Don't touch analytics.** OpenPanel + Yandex Metrika scripts are pre-configured in `<head>`. Staging has `window.ANALYTICS_ENABLED = false` (line ~7) — leave as-is. Production deploy flips this via the landing `deploy.sh`.
+- **Documents.** Footer «Документы» = exactly `privacy.html`, `terms.html`, `consent.html`. `consent-by.html` linked from no page (only the cabinet's send-to-print confirm links it). All 4 document pages = meta robots noindex, absent from `llms.txt` / `sitemap.xml`. Check = `python3 .build/flatten_landing.py <out>` exit 0.
+- **Scope.** Link, page, section or footer item not named in the request = not added; porting a redesign keeps the existing set. Unsure = ask Sergei.
 
 ## Brand voice (короткая версия)
 

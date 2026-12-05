@@ -21,7 +21,6 @@
 - [Шаблоны выпускных альбомов](https://lumir.photo/shablony.html): бесплатные и авторские шаблоны для сада, 4, 9 и 11 класса ([текстовая версия](https://lumir.photo/shablony.md))
 - [Фотокниги](https://lumir.photo/fotobuk.html), [Галереи](https://lumir.photo/galerei.html), [Презентация услуг](https://lumir.photo/marketing.html), [Продажи и учёт оплат](https://lumir.photo/crm.html)
 - [Частые вопросы](https://lumir.photo/faq.html)
-- [Политика конфиденциальности](https://lumir.photo/privacy.html), [Пользовательское соглашение](https://lumir.photo/terms.html), [Согласия на обработку данных](https://lumir.photo/consent.html)
 
 ## Частые вопросы
 ### Сколько стоит?

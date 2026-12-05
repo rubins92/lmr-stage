@@ -19,6 +19,19 @@ PAGES = ['index.html', 'fotobuk.html', 'galerei.html', 'marketing.html', 'crm.ht
          'privacy.html', 'terms.html', 'consent.html', 'consent-by.html', '404.html']
 EXTRA = ['fonts.css', 'llms.txt', 'sitemap.xml', 'robots.txt', 'shablony.md', 'op1-replay.js']
 ASSET = r'(?:jpg|jpeg|png|svg|webp|css|js)'
+DOCS = ['privacy.html', 'terms.html', 'consent.html']
+
+def doc_problems(fn, h):
+    """Документы: в подвале ровно 3 ссылки, consent-by.html ни с одной страницы (её открывает только кабинет), документы закрыты от поисковиков."""
+    bad = []
+    if re.search(r'''href=["']?[^"'\s>]*consent-by\.html''', h): bad.append('%s: ссылка на consent-by.html' % fn)
+    if fn != '404.html':  # у 404 нет подвала
+        m = re.search(r'<b>Документы</b>(.*?)</div>', h, re.S)
+        links = re.findall(r'''href=["']([^"']+)''', m.group(1)) if m else []
+        if links != DOCS: bad.append('%s: подвал «Документы» = %s, нужно %s' % (fn, links, DOCS))
+    if fn in DOCS + ['consent-by.html'] and not re.search(r'<meta name="robots" content="[^"]*noindex', h):
+        bad.append('%s: нет meta robots noindex' % fn)
+    return bad
 
 def main():
     if len(sys.argv) != 2:
@@ -28,6 +41,7 @@ def main():
     flat, problems = {}, []
     for fn in PAGES:
         h = open(os.path.join(root, fn), encoding='utf-8').read()
+        problems += doc_problems(fn, h)
         h = re.sub(r'\s*<script src="assets/compact/comments\.js[^"]*"></script>', '', h)  # комментарии команды на прод не идут
         # ассеты страницы: явные пути и картинки сцен (url() в --img считается от assets/compact/scenes.css)
         for rel in set(re.findall(r'(?<![\w.])/?(assets/[\w/.\-]+\.' + ASSET + ')', h)):
@@ -44,6 +58,9 @@ def main():
         h = re.sub(r'(?<![\w/.])/?assets/(?:[\w-]+/)*([\w.\-]+\.' + ASSET + ')', r'\1', h)
         h = h.replace('window.ANALYTICS_ENABLED = false;', 'window.ANALYTICS_ENABLED = true;')
         open(os.path.join(out, fn), 'w', encoding='utf-8').write(h)
+    for f in ['llms.txt', 'sitemap.xml']:
+        named = re.findall(r'/(?:privacy|terms|consent)\b[\w.-]*', open(os.path.join(root, f), encoding='utf-8').read())
+        if named: problems.append('%s называет документы: %s' % (f, named))
     for name, rels in sorted(flat.items()):
         if len(rels) > 1:
             problems.append('одно имя у разных файлов: %s' % sorted(rels)); continue
