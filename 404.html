@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/fonts.css" />
 <style>
 /* Страница 404. Стиль «Чернила» (как мини-лендинг Люмир × Фабрика фотокниги), только тёмная тема.
-   Файл самодостаточный: CSS, JS и SVG внутри, картинок нет; снаружи только Google Fonts и фавикон. */
+   Файл самодостаточный: CSS, JS и SVG внутри, картинок нет; снаружи только /fonts.css и фавикон. */
 :root{
   --bg:#0F0E15;
   --paper:#1C1927;
@@ -33,7 +33,7 @@
 }
 *, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
 html{ overflow-x:clip; }
-html, body{ min-height:100dvh; }
+html, body{ min-height:100vh; min-height:100dvh; }
 body{
   position:relative;
   overflow-x:clip;
@@ -51,7 +51,7 @@ body{
   align-items:center;
   padding:22px 24px 56px;
 }
-.inkfield{ position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+.inkfield{ position:fixed; top:0; right:0; bottom:0; left:0; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
 
 .logo{ display:flex; align-items:center; gap:12px; font:800 17px/1 var(--display); letter-spacing:0.24em; color:var(--ink); text-decoration:none; height:52px; }
 .logo__mark{ width:34px; height:30px; flex:none; overflow:visible; filter:drop-shadow(0 0 10px var(--glow)); }
@@ -245,20 +245,19 @@ h1{
 
 <script>
 (function(){
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mq = matchMedia('(prefers-reduced-motion: reduce)'), still = mq.matches;
 
   /* главная кнопка: магнит, блик, искры */
   var b = document.querySelector('.cta--hero');
   for (var i = 0; i < 4; i++) { var sp = document.createElement('span'); sp.className = 'cta__spark'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = i % 2 ? '✦' : '✧'; b.appendChild(sp); }
-  if (!still) {
-    b.addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      b.style.setProperty('--mx', x + 'px'); b.style.setProperty('--my', y + 'px');
-      b.style.setProperty('--tx', ((x - r.width / 2) * 0.12).toFixed(1) + 'px');
-      b.style.setProperty('--ty', ((y - r.height / 2) * 0.2).toFixed(1) + 'px');
-    });
-    b.addEventListener('pointerleave', function () { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
-  }
+  b.addEventListener('pointermove', function (e) {
+    if (still) return;
+    var r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    b.style.setProperty('--mx', x + 'px'); b.style.setProperty('--my', y + 'px');
+    b.style.setProperty('--tx', ((x - r.width / 2) * 0.12).toFixed(1) + 'px');
+    b.style.setProperty('--ty', ((y - r.height / 2) * 0.2).toFixed(1) + 'px');
+  });
+  b.addEventListener('pointerleave', function () { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
 
   /* живое полотно чернильных точек: облака дышат и реагируют на курсор */
   var cv = document.createElement('canvas'); cv.className = 'inkfield'; cv.setAttribute('aria-hidden', 'true');
@@ -314,12 +313,17 @@ h1{
   }
   size();
   addEventListener('resize', function () { size(); if (still) draw(0); });
-  if (still) draw(0);
-  else {
-    addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.k = 1; mouse.idle = false; clearTimeout(mouse.t); mouse.t = setTimeout(function () { mouse.idle = true; }, 900); }, { passive: true });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) raf = requestAnimationFrame(loop); });
-    raf = requestAnimationFrame(loop);
+  addEventListener('pointermove', function (e) { if (still) return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.k = 1; mouse.idle = false; clearTimeout(mouse.t); mouse.t = setTimeout(function () { mouse.idle = true; }, 900); }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (still) return; if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) raf = requestAnimationFrame(loop); });
+  /* «Уменьшить движение» переключили при открытой вкладке: то же, что при старте */
+  function setMotion() {
+    still = mq.matches; cancelAnimationFrame(raf); raf = 0;
+    if (still) { mouse.k = 0; b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); draw(0); }
+    else if (!document.hidden) raf = requestAnimationFrame(loop);
   }
+  if (mq.addEventListener) mq.addEventListener('change', setMotion); else if (mq.addListener) mq.addListener(setMotion);
+  if (still) draw(0);
+  else raf = requestAnimationFrame(loop);
 })();
 </script>
 </body>
